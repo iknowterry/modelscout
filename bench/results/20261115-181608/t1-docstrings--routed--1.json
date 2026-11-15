@@ -1,0 +1,67 @@
+{
+ "task": "t1-docstrings",
+ "tier": "T1",
+ "arm": "routed",
+ "model": "opus",
+ "n": 1,
+ "started": "2026-11-15T18:19:56",
+ "exit": 0,
+ "session_id": "f1843fb6-23e5-403d-aa7e-ee323c5bceae",
+ "claude_reported_cost": 0.16172903000000002,
+ "is_error": false,
+ "num_turns": 6,
+ "wall_s": 67.7,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.008s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.009s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t1-docstrings-routed-7bgylz7c-project/f1843fb6-23e5-403d-aa7e-ee323c5bceae.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 4,
+    "cost": 0.1182008,
+    "input": 8,
+    "output": 2305,
+    "cache_write": 11615,
+    "cache_read": 69969
+   },
+   "claude-haiku-5-5": {
+    "requests": 11,
+    "cost": 0.00845833,
+    "input": 21,
+    "output": 5635,
+    "cache_write": 27316,
+    "cache_read": 222423
+   }
+  },
+  "cost": 0.126659,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T1 \u00b7 docstrings for shoplib/orders.py",
+    "model": "haiku"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a2fad140ac156d57c",
+   "ts": 1794741649,
+   "host": "claude",
+   "tier": "T1",
+   "model": "claude-haiku-5-5",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

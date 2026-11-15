@@ -1,0 +1,45 @@
+{
+ "task": "t2-cancel-crash",
+ "tier": "T2",
+ "arm": "baseline",
+ "model": "opus",
+ "n": 1,
+ "started": "2026-11-15T19:06:12",
+ "exit": 0,
+ "session_id": "e48702f1-3ed2-4b45-a875-a247d2cb6c2a",
+ "claude_reported_cost": 0.1398901,
+ "is_error": false,
+ "num_turns": 9,
+ "wall_s": 26.3,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "................................................\n----------------------------------------------------------------------\nRan 48 tests in 0.007s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-cancel-crash-baseline-um-r4jvj-project/e48702f1-3ed2-4b45-a875-a247d2cb6c2a.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 7,
+    "cost": 0.1091742,
+    "input": 14,
+    "output": 1677,
+    "cache_write": 10188,
+    "cache_read": 123191
+   }
+  },
+  "cost": 0.109174,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+- **Handoffs now have to pay for themselves.** The first benchmark (72 runs, Opus main) found that handing small jobs to Sonnet cost more than doing them on Opus: briefing and checking a subagent cost about 60% of doing the job, and Sonnet is about half of Opus's price. The prompt block now works out, per tier and from live prices, whether a handoff can pay. A model that costs a third or less of the main model takes any job past 1–2 steps; anything pricier takes only large jobs
+- Clearer tier definitions in the block. In the benchmark, a behaviour-preserving refactor was tiered T2 and sent to Sonnet
+
 ### Added
 - `bench/`: a reproducible benchmark. It runs 12 tasks (T1–T3) with ModelScout off and on, on the same main model in fresh project copies. Cost is measured net from the main session and subagent transcripts, and quality from hidden tests. A run counts only if its isolation checks pass. Results are kept as one JSON file per run
 - `MODELSCOUT_STATE_DIR` moves ModelScout's settings and outcome log (used by the benchmark). `modelscout: savings` skips benchmark sessions

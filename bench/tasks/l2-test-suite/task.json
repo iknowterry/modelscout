@@ -1,0 +1,8 @@
+{
+  "id": "l2-test-suite",
+  "tier": "T2",
+  "size": "large",
+  "title": "Comprehensive tests for orders, pricing and inventory",
+  "prompt": "The existing tests for shoplib/orders.py, shoplib/pricing.py and shoplib/inventory.py are thin and we want a proper regression net before refactoring them. Write a comprehensive unittest suite in three new files: tests/test_orders_full.py, tests/test_pricing_full.py and tests/test_inventory_full.py (leave the existing test files alone, and each new file must be runnable on its own, without relying on the old tests). Aim for at least 40 tests overall. Cover every public function and method, validation errors and their exact exception types, boundary values (zero, exactly-enough stock, a discount of 0 and of 100 percent, rounding of halves), ordering guarantees (sorted results, id numbering), all-or-nothing behaviour of failed orders, state changes after cancel, and the exact amounts for totals and tax. The tests must pass against the current code and should fail if someone introduces a bug in any of these three modules.",
+  "timeout_min": 30
+}

@@ -7,7 +7,9 @@ For every task under bench/tasks/:
   2. fixture + setup  -> the hidden check must FAIL (task not already done).
   3. fixture + setup + solution -> the hidden check AND the visible tests PASS.
 Also asserts the fixture's own tests pass and that there are exactly
-4 / 5 / 3 tasks in tiers T1 / T2 / T3.
+4 / 5 / 3 SMALL tasks in tiers T1 / T2 / T3. A task is small unless its
+task.json says "size": "large"; large tasks are validated the same way but
+are not counted towards the 4 / 5 / 3.
 
 Exit status is non-zero if anything is wrong.
 """
@@ -28,7 +30,8 @@ FIXTURE = BENCH / "fixture"
 TASKS = BENCH / "tasks"
 EXPECTED_TIERS = {"T1": 4, "T2": 5, "T3": 3}
 REQUIRED = {"id": str, "tier": str, "title": str, "prompt": str, "timeout_min": int}
-OPTIONAL = {"visible_tests_may_fail_before": bool}
+OPTIONAL = {"visible_tests_may_fail_before": bool, "size": str}
+SIZES = ("small", "large")
 LEAKS = re.compile(
     r"\b(tiers?|models?|subagents?|sub-agents?|modelscout|haiku|sonnet|opus|hidden|benchmarks?|"
     r"T[123])\b",
@@ -84,6 +87,8 @@ def check_metadata(task_dir: Path) -> tuple[dict | None, list[str]]:
     extra = set(data) - set(REQUIRED) - set(OPTIONAL)
     if extra:
         problems.append(f"task.json has unknown fields: {sorted(extra)}")
+    if "size" in data and data["size"] not in SIZES:
+        problems.append(f"bad size {data['size']!r} (must be one of {', '.join(SIZES)})")
     if data.get("id") != task_dir.name:
         problems.append(f"task.json id {data.get('id')!r} != directory {task_dir.name!r}")
     if data.get("tier") not in EXPECTED_TIERS:
@@ -105,6 +110,10 @@ def check_metadata(task_dir: Path) -> tuple[dict | None, list[str]]:
     if not solution.is_dir() or not any(p.is_file() for p in solution.rglob("*")):
         problems.append("solution/ is missing or empty")
     return data, problems
+
+
+def is_small(data: dict) -> bool:
+    return data.get("size", "small") != "large"
 
 
 def validate_task(task_dir: Path, data: dict) -> tuple[list[str], dict]:
@@ -168,29 +177,31 @@ def main() -> int:
         task_problems = list(meta_problems)
         row = {"setup": "-", "before": "-", "after": "-", "visible": "-"}
         if data is not None and not meta_problems:
-            counts[data["tier"]] += 1
+            if is_small(data):
+                counts[data["tier"]] += 1
             started = time.time()
             run_problems, row = validate_task(task_dir, data)
             task_problems += run_problems
             row["secs"] = f"{time.time() - started:.1f}"
-        elif data is not None and data.get("tier") in counts:
+        elif data is not None and data.get("tier") in counts and is_small(data):
             counts[data["tier"]] += 1
+        row["size"] = (data.get("size", "small") if data else "?")
         rows.append((task_dir.name, data.get("tier", "?") if data else "?", row, task_problems))
         problems += [f"{task_dir.name}: {p}" for p in task_problems]
 
     for tier, expected in EXPECTED_TIERS.items():
         if counts[tier] != expected:
-            problems.append(f"expected {expected} {tier} tasks, found {counts[tier]}")
+            problems.append(f"expected {expected} small {tier} tasks, found {counts[tier]}")
 
     width = max([len(r[0]) for r in rows] + [4])
-    print(f"{'task':<{width}}  tier  setup  check-before  check-after  visible  secs  status")
+    print(f"{'task':<{width}}  tier  size   setup  check-before  check-after  visible  secs  status")
     for name, tier, row, task_problems in rows:
         status = "ok" if not task_problems else "PROBLEM"
         print(
-            f"{name:<{width}}  {tier:<4}  {row['setup']:<5}  {row['before']:<12}  "
+            f"{name:<{width}}  {tier:<4}  {str(row['size']):<5}  {row['setup']:<5}  {row['before']:<12}  "
             f"{row['after']:<11}  {row['visible']:<7}  {row.get('secs', '-'):>4}  {status}"
         )
-    print(f"\ntiers: " + ", ".join(f"{t}={counts[t]}/{n}" for t, n in EXPECTED_TIERS.items()))
+    print(f"\ntiers: " + ", ".join(f"{t}={counts[t]}/{n}" for t, n in EXPECTED_TIERS.items()) + " (small tasks)")
     if problems:
         print("\nPROBLEMS:")
         for p in problems:

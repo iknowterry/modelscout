@@ -40,11 +40,12 @@ def summarize(recs):
     valid = [r for r in recs if r.get("valid") and r.get("usage")]
     by_task = {}
     for r in valid:
-        t = by_task.setdefault(r["task"], {"tier": r["tier"], "baseline": [], "routed": []})
+        t = by_task.setdefault(r["task"], {"tier": r["tier"], "size": r.get("size", "small"),
+                                            "baseline": [], "routed": []})
         t[r["arm"]].append(r)
     rows = []
     for tid, t in sorted(by_task.items(), key=lambda kv: (kv[1]["tier"], kv[0])):
-        row = {"task": tid, "tier": t["tier"]}
+        row = {"task": tid, "tier": t["tier"], "size": t["size"]}
         for arm in ("baseline", "routed"):
             rs = t[arm]
             cc = [r["claude_reported_cost"] for r in rs if isinstance(r.get("claude_reported_cost"), (int, float))]
@@ -74,6 +75,8 @@ def summarize(recs):
                 "baseline_wall": sum(r["baseline"]["wall"] or 0 for r in rs),
                 "routed_wall": sum(r["routed"]["wall"] or 0 for r in rs)}
     tiers = {tier: agg([r for r in paired if r["tier"] == tier]) for tier in sorted({r["tier"] for r in paired})}
+    sizes = {z: agg([r for r in paired if r["size"] == z]) for z in ("small", "large")
+             if any(r["size"] == z for r in paired)}
     # where the routed arm's money went: main model vs subagent models
     spend = {}
     for r in valid:
@@ -83,7 +86,7 @@ def summarize(recs):
             spend[m] = spend.get(m, 0) + u["cost"]
     regressions = [r["task"] for r in paired
                    if r["routed"]["pass"] / r["routed"]["runs"] < r["baseline"]["pass"] / r["baseline"]["runs"]]
-    return {"rows": rows, "tiers": tiers, "total": agg(paired) if paired else None, "routed_spend": spend,
+    return {"rows": rows, "tiers": tiers, "sizes": sizes, "total": agg(paired) if paired else None, "routed_spend": spend,
             "invalid": [f"{r['task']} {r['arm']} #{r['n']}: {'; '.join(r.get('problems') or [])}"
                         for r in recs if not r.get("valid")],
             "regressions": regressions}
@@ -91,6 +94,11 @@ def summarize(recs):
 
 def pct(x):
     return "–" if x is None else f"{x * 100:.0f}%"
+
+
+def change(x):
+    """Signed wording: 0.29 → "29% less", -0.05 → "5% more"."""
+    return "–" if x is None else f"{abs(x) * 100:.0f}% {'less' if x >= 0 else 'more'}"
 
 
 def usd(x):
@@ -106,9 +114,9 @@ def markdown(meta, s):
     if not t:
         return "\n".join(out + ["No paired valid runs yet."])
     out += [f"**Overall:** {usd(t['baseline_cost'])} → {usd(t['routed_cost'])} over {t['tasks']} tasks "
-            f"(**{pct(t['saved'])} less**). Pass rate {t['baseline_pass']}/{t['baseline_runs']} without "
+            f"(**{change(t['saved'])}**). Pass rate {t['baseline_pass']}/{t['baseline_runs']} without "
             f"ModelScout, {t['routed_pass']}/{t['routed_runs']} with it."
-            + (f" Cross-check with Claude Code's own cost figures: {pct(t['claude_reported_saved'])} less."
+            + (f" Cross-check with Claude Code's own cost figures: {change(t['claude_reported_saved'])}."
                if t.get("claude_reported_saved") is not None else ""), "",
             "| Tier | Tasks | Without ModelScout | With ModelScout | Saved | Pass (without → with) |",
             "|---|---|---|---|---|---|"]
@@ -116,12 +124,19 @@ def markdown(meta, s):
         out.append(f"| {tier} {TIER_NAMES.get(tier, '')} | {a['tasks']} | {usd(a['baseline_cost'])} | "
                    f"{usd(a['routed_cost'])} | {pct(a['saved'])} | {a['baseline_pass']}/{a['baseline_runs']} → "
                    f"{a['routed_pass']}/{a['routed_runs']} |")
-    out += ["", "| Task | Tier | Without | With | Saved | Pass without | Pass with | Subagents (with) |",
-            "|---|---|---|---|---|---|---|---|"]
+    if len(s.get("sizes", {})) > 1:
+        out += ["", "| Job size | Tasks | Without ModelScout | With ModelScout | Change | Pass (without → with) |",
+                "|---|---|---|---|---|---|"]
+        for z, a in s["sizes"].items():
+            out.append(f"| {z} | {a['tasks']} | {usd(a['baseline_cost'])} | {usd(a['routed_cost'])} | "
+                       f"{change(a['saved'])} | {a['baseline_pass']}/{a['baseline_runs']} → "
+                       f"{a['routed_pass']}/{a['routed_runs']} |")
+    out += ["", "| Task | Tier | Size | Without | With | Saved | Pass without | Pass with | Subagents (with) |",
+            "|---|---|---|---|---|---|---|---|---|"]
     for r in s["rows"]:
         b, o = r["baseline"], r["routed"]
         subs = "–" if o["subagents"] is None else f"{o['subagents']:.1f}"
-        out.append(f"| {r['task']} | {r['tier']} | {usd(b['cost'])} | {usd(o['cost'])} | "
+        out.append(f"| {r['task']} | {r['tier']} | {r['size']} | {usd(b['cost'])} | {usd(o['cost'])} | "
                    f"{pct(r.get('saved'))} | {b['pass']}/{b['runs']} | {o['pass']}/{o['runs']} | {subs} |")
     if s["routed_spend"]:
         tot = sum(s["routed_spend"].values()) or 1

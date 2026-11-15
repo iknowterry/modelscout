@@ -1,0 +1,8 @@
+{
+  "id": "l1-docs-and-hints",
+  "tier": "T1",
+  "size": "large",
+  "title": "Restore type hints and docstrings across shoplib",
+  "prompt": "A bad merge stripped the docstrings and type hints out of the whole shoplib package (the code still works, the tests pass, but every module is bare). Put them back, in every module under shoplib/, including `__init__.py` and `__main__.py`: a module docstring, a short accurate docstring on every public class, function and method (public means the name does not start with an underscore; dunder methods are exempt), and full annotations on every parameter and return type of every function and method, private ones too. Use specific types (no `Any`), and keep the style consistent with the rest of the package: `from __future__ import annotations`, builtin generics like `list[Product]`, `Optional`/`Union` where the value really can be None or mixed. Don't change any behaviour or logic; only docstrings, annotations and the imports they need.",
+  "timeout_min": 30
+}

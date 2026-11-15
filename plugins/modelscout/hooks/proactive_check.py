@@ -540,8 +540,11 @@ def grok_rules_text(eff=None):
     return head + f"""<modelscout host="grok" mode="{eff['mode']}" on-mismatch="{action_line}">
 ModelScout is ACTIVE. Apply it to each user prompt that starts a NEW substantial
 task — skip follow-ups ("yes", "continue"), quick questions and chit-chat.
-1. Tier the task: T1 mechanical, T2 standard, T3 hard reasoning, T4 frontier.
+1. Tier the task: {TIER_DEFS}.
    Best fit: {fit}.{learned_line}
+   Handoff pays only when the subagent's model is far cheaper than yours (about a third
+   or less) or the job is large: your briefing and checking cost about 60% of doing a
+   small job yourself.
    If every tier maps to your current model, just do the work: there is nothing to save.
 2. Show this card FIRST, in the user's language, as a Markdown quote block, max 3 lines:
    > `🔭 ModelScout` **<Tier> <tier name>** · <the task in 5–8 words>
@@ -597,6 +600,74 @@ def grok_refresh_if_present():
     return False
 
 
+TIER_DEFS = ("T1 mechanical (no judgement: renames, docstrings, type hints, formatting, a\n"
+             "   config value), T2 standard (new behaviour or a clear bug fix), T3 hard reasoning\n"
+             "   (subtle bugs, behaviour-preserving refactors across modules, concurrency, design),\n"
+             "   T4 frontier")
+CHEAP_ENOUGH = 0.3  # a handoff pays on any job only when the subagent costs <= ~30% of the main model
+
+
+def _out_price(model):
+    """Output $/1M for a model id or a Claude alias ("haiku"), from the catalog; None if unknown."""
+    m = (model or "").lower().split(" (")[0].rsplit("/", 1)[-1]
+    if not m:
+        return None
+    try:
+        cat = catalog.load()
+    except Exception:  # noqa: BLE001
+        return None
+    best = None
+    # the provider's own listing first (resellers list the same ids at other prices)
+    first = "anthropic" if m.startswith("claude") or m in ("haiku", "sonnet", "opus", "fable") else \
+        {"openai": "openai", "gemini": "google", "xai": "xai"}.get(model_provider(m) or "")
+    order = ([cat[first]] if first in cat else []) + [v for k, v in cat.items() if k != first]
+    for prov in order:
+        if best is not None:  # an alias resolved inside the provider's own listing
+            break
+        for k, v in ((prov or {}).get("models") or {}).items() if isinstance(prov, dict) else ():
+            o = (v.get("cost") or {}).get("output") if isinstance(v, dict) else None
+            if not isinstance(o, (int, float)) or isinstance(o, bool):
+                continue
+            if k.lower() == m:
+                return o
+            if m in ("haiku", "sonnet", "opus", "fable") and k.startswith("claude-") and m in k \
+                    and not JUNK.search(k):
+                d = v.get("release_date") or ""
+                if best is None or d > best[0]:
+                    best = (d, o)
+    return best[1] if best else None
+
+
+def handoff_line(picks, current):
+    """When a handoff pays, per tier, from the price ratio subagent / main model.
+    Measured (bench/): the main model's briefing and checking cost about 60% of
+    doing a small job itself, so a subagent at ~3/5 of the price saves nothing
+    on small jobs; one at ~1/5 does."""
+    cur = _out_price(current)
+    if not cur or not picks:
+        return ("Handoff pays only when the subagent's model is far cheaper than yours or the job "
+                "is large: your briefing and checking cost about 60% of doing a small job yourself.")
+    parts = []
+    for t in ("T1", "T2", "T3"):
+        m = picks.get(t)
+        o = _out_price(m)
+        if not m or not o:
+            continue
+        r = o / cur
+        if r >= 1:
+            continue  # up-tier or same price: a quality call, not a cost one
+        if r <= CHEAP_ENOUGH:
+            parts.append(f"{t}→{m.split(' (')[0]}: any job past 1–2 tool calls (~{r:.0%} of your price)")
+        else:
+            parts.append(f"{t}→{m.split(' (')[0]}: LARGE jobs only (many files or long output, roughly "
+                         f"15+ tool calls); smaller ones stay here (~{r:.0%} of your price)")
+    if not parts:
+        return ""
+    return ("Handoff pays (your briefing and checking cost ~60% of doing a small job yourself): "
+            + "; ".join(parts) + ". When it doesn't, card line 3: \"Doing it here — too small for a "
+            "handoff to pay\".")
+
+
 def build_block(prompt, transcript_path, eff, host, host_model=None):
     tier_hint, basis = guess_tier(prompt)
     model_id = safe_id(host_model)
@@ -639,6 +710,8 @@ def build_block(prompt, transcript_path, eff, host, host_model=None):
                   "\n   If you call tools before writing any text, put the card at the very top "
                   "of your final reply instead, so the user always sees it.")
     learned_line = f"\n   Learned: {'; '.join(learned)}." if learned else ""
+    hl = handoff_line(picks, model_id or (TIER_MODEL.get(f"T{cls}") if cls else None))
+    handoff = f"\n   {hl}" if hl else ""
     receipt = ("If the model FITS, show one quote line: > `🔭 ModelScout` **<Tier> <tier name>** · `<Model>` fits — doing it here"
                if eff["receipts"] == "always" else
                "If the model FITS, show nothing — just do the work.")
@@ -647,8 +720,8 @@ ModelScout is ACTIVE (mandatory). Applies only if this prompt starts a NEW
 substantial task — skip for follow-ups ("yes", "continue"), quick questions and
 chit-chat. tier-hint is a keyword guess (reclassify it) and current-model is a
 guess: the model id in your own system prompt always wins.
-1. Tier the task: T1 mechanical, T2 standard, T3 hard reasoning, T4 frontier.
-   Best fit: {fit}.{learned_line}
+1. Tier the task: {TIER_DEFS}.
+   Best fit: {fit}.{learned_line}{handoff}
 2. Show this card FIRST, in the user's language, as a Markdown quote block
    (keep the backticks and bold exactly; they make it stand out), max 3 lines:
    > `🔭 ModelScout` **<Tier> <tier name>** · <the task in 5–8 words>

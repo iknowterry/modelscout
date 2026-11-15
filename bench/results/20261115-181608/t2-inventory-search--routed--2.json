@@ -1,0 +1,67 @@
+{
+ "task": "t2-inventory-search",
+ "tier": "T2",
+ "arm": "routed",
+ "model": "opus",
+ "n": 2,
+ "started": "2026-11-15T18:42:32",
+ "exit": 0,
+ "session_id": "ebd5981e-7b55-474f-8909-b9766c1d4b2c",
+ "claude_reported_cost": 0.1758362,
+ "is_error": false,
+ "num_turns": 4,
+ "wall_s": 40.9,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.000s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 0.007s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-inventory-search-routed-zfyw4ydl-project/ebd5981e-7b55-474f-8909-b9766c1d4b2c.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 3,
+    "cost": 0.0911402,
+    "input": 6,
+    "output": 1596,
+    "cache_write": 9915,
+    "cache_read": 48106
+   },
+   "claude-sonnet-5-5": {
+    "requests": 6,
+    "cost": 0.0548065,
+    "input": 12,
+    "output": 2318,
+    "cache_write": 8984,
+    "cache_read": 91425
+   }
+  },
+  "cost": 0.145947,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T2 \u00b7 Inventory.search + tests",
+    "model": "sonnet"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a40dbed3d9abec37e",
+   "ts": 1794742981,
+   "host": "claude",
+   "tier": "T2",
+   "model": "claude-sonnet-5-5",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

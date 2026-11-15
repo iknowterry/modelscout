@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "task": "t1-rename-function",
+   "tier": "T1",
+   "baseline": {
+    "runs": 1,
+    "cost": 0.14606,
+    "claude_cost": 0.1889574,
+    "pass": 1,
+    "wall": 36.9,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 1,
+    "cost": 0.103601,
+    "claude_cost": 0.133579995,
+    "pass": 1,
+    "wall": 58.9,
+    "subagents": 1.0
+   },
+   "paired": true,
+   "saved": 0.2906956045460769
+  }
+ ],
+ "tiers": {
+  "T1": {
+   "tasks": 1,
+   "baseline_cost": 0.14606,
+   "routed_cost": 0.103601,
+   "saved": 0.2906956045460769,
+   "claude_reported_saved": 0.2930681994989346,
+   "baseline_pass": 1,
+   "baseline_runs": 1,
+   "routed_pass": 1,
+   "routed_runs": 1,
+   "baseline_wall": 36.9,
+   "routed_wall": 58.9
+  }
+ },
+ "total": {
+  "tasks": 1,
+  "baseline_cost": 0.14606,
+  "routed_cost": 0.103601,
+  "saved": 0.2906956045460769,
+  "claude_reported_saved": 0.2930681994989346,
+  "baseline_pass": 1,
+  "baseline_runs": 1,
+  "routed_pass": 1,
+  "routed_runs": 1,
+  "baseline_wall": 36.9,
+  "routed_wall": 58.9
+ },
+ "routed_spend": {
+  "claude-opus-5-5": 0.09583219999999999,
+  "claude-haiku-5-5": 0.007768595
+ },
+ "invalid": [],
+ "regressions": []
+}

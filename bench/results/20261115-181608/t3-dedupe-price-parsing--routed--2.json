@@ -1,0 +1,67 @@
+{
+ "task": "t3-dedupe-price-parsing",
+ "tier": "T3",
+ "arm": "routed",
+ "model": "opus",
+ "n": 2,
+ "started": "2026-11-15T19:06:39",
+ "exit": 0,
+ "session_id": "e99d0bf3-9546-4014-9ee7-bc35600b374d",
+ "claude_reported_cost": 0.29872220000000005,
+ "is_error": false,
+ "num_turns": 4,
+ "wall_s": 72.5,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.007s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "..................................................\n----------------------------------------------------------------------\nRan 50 tests in 0.008s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t3-dedupe-price-parsing-routed-ucnxr-wf-project/e99d0bf3-9546-4014-9ee7-bc35600b374d.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 4,
+    "cost": 0.12991819999999998,
+    "input": 8,
+    "output": 2548,
+    "cache_write": 12884,
+    "cache_read": 72531
+   },
+   "claude-sonnet-5-5": {
+    "requests": 6,
+    "cost": 0.1299937,
+    "input": 11,
+    "output": 7304,
+    "cache_write": 18766,
+    "cache_read": 100167
+   }
+  },
+  "cost": 0.259912,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T2 \u00b7 dedupe price parsing",
+    "model": "sonnet"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a140bb20500e04e4f",
+   "ts": 1794744456,
+   "host": "claude",
+   "tier": "T2",
+   "model": "claude-sonnet-5-5",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

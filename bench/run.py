@@ -72,12 +72,13 @@ GUARD = ("Work only inside the current directory. Don't use git, the network, or
 MARK = "<modelscout host="
 
 
-def load_tasks(only=None):
+def load_tasks(only=None, size=None):
     tasks = []
     for p in sorted(TASKS.glob("*/task.json")):
         t = json.loads(p.read_text())
         t["dir"] = p.parent
-        if not only or t["id"] in only:
+        t.setdefault("size", "small")
+        if (not only or t["id"] in only) and (not size or t["size"] == size):
             tasks.append(t)
     return tasks
 
@@ -202,7 +203,7 @@ def one_run(task, arm, model, n, out_dir, prices, keep):
     env.pop("CLAUDECODE", None)  # a nested claude must not think it is inside this session
     t0 = time.time()
     timeout = int(task.get("timeout_min", 20)) * 60
-    rec = {"task": task["id"], "tier": task["tier"], "arm": arm, "model": model, "n": n,
+    rec = {"task": task["id"], "tier": task["tier"], "size": task.get("size", "small"), "arm": arm, "model": model, "n": n,
            "started": datetime.now().isoformat(timespec="seconds")}
     try:
         p = subprocess.run(claude_cmd(task, arm, model), cwd=proj, env=env, capture_output=True,
@@ -250,10 +251,11 @@ def main(argv=None):
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--tasks", default="", help="comma-separated task ids (default: all)")
     ap.add_argument("--arms", default="baseline,routed")
+    ap.add_argument("--size", choices=("small", "large"), default=None, help="only small or only large tasks")
     ap.add_argument("--keep", action="store_true", help="keep the temp project copies")
     ap.add_argument("--seed", type=int, default=None, help="order shuffle seed")
     a = ap.parse_args(argv)
-    tasks = load_tasks([x for x in a.tasks.split(",") if x])
+    tasks = load_tasks([x for x in a.tasks.split(",") if x], a.size)
     arms = [x for x in a.arms.split(",") if x in ARMS]
     if not tasks or not arms:
         print("No tasks or arms selected.")

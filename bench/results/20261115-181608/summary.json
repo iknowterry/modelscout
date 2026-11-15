@@ -1,0 +1,356 @@
+{
+ "rows": [
+  {
+   "task": "t1-docstrings",
+   "tier": "T1",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.12642,
+    "claude_cost": 0.16029896666666668,
+    "pass": 3,
+    "wall": 29.866666666666664,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.13295066666666666,
+    "claude_cost": 0.16965250166666668,
+    "pass": 3,
+    "wall": 62.13333333333333,
+    "subagents": 0.6666666666666666
+   },
+   "paired": true,
+   "saved": -0.05165849285450608
+  },
+  {
+   "task": "t1-rename-function",
+   "tier": "T1",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.14530733333333334,
+    "claude_cost": 0.18731366666666668,
+    "pass": 3,
+    "wall": 36.233333333333334,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.12020666666666667,
+    "claude_cost": 0.15537373333333335,
+    "pass": 3,
+    "wall": 44.03333333333333,
+    "subagents": 0.6666666666666666
+   },
+   "paired": true,
+   "saved": 0.1727419125439873
+  },
+  {
+   "task": "t1-tax-config",
+   "tier": "T1",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.17786400000000002,
+    "claude_cost": 0.21835276666666667,
+    "pass": 3,
+    "wall": 51.833333333333336,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.19070733333333334,
+    "claude_cost": 0.23091926666666665,
+    "pass": 3,
+    "wall": 54.23333333333333,
+    "subagents": 0.3333333333333333
+   },
+   "paired": true,
+   "saved": -0.07220872876654805
+  },
+  {
+   "task": "t1-type-hints",
+   "tier": "T1",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.20442000000000002,
+    "claude_cost": 0.2552084666666667,
+    "pass": 3,
+    "wall": 50.56666666666666,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.1758576666666667,
+    "claude_cost": 0.22049809833333334,
+    "pass": 3,
+    "wall": 59.5,
+    "subagents": 0.3333333333333333
+   },
+   "paired": true,
+   "saved": 0.13972377132048397
+  },
+  {
+   "task": "t2-cancel-crash",
+   "tier": "T2",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.104101,
+    "claude_cost": 0.1362497,
+    "pass": 3,
+    "wall": 27.3,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.16692533333333334,
+    "claude_cost": 0.20511286666666664,
+    "pass": 3,
+    "wall": 44.36666666666667,
+    "subagents": 0.6666666666666666
+   },
+   "paired": true,
+   "saved": -0.6034940426444833
+  },
+  {
+   "task": "t2-cli-low-stock",
+   "tier": "T2",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.15378866666666668,
+    "claude_cost": 0.19515233333333334,
+    "pass": 3,
+    "wall": 37.43333333333333,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.18189466666666668,
+    "claude_cost": 0.21325320000000003,
+    "pass": 3,
+    "wall": 47.199999999999996,
+    "subagents": 1.0
+   },
+   "paired": true,
+   "saved": -0.18275729030747812
+  },
+  {
+   "task": "t2-csv-category",
+   "tier": "T2",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.2069983333333333,
+    "claude_cost": 0.25681646666666663,
+    "pass": 3,
+    "wall": 50.833333333333336,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.21451633333333334,
+    "claude_cost": 0.2573263666666667,
+    "pass": 3,
+    "wall": 59.03333333333333,
+    "subagents": 0.6666666666666666
+   },
+   "paired": true,
+   "saved": -0.03631913300429157
+  },
+  {
+   "task": "t2-inventory-search",
+   "tier": "T2",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.14557833333333334,
+    "claude_cost": 0.18882776666666667,
+    "pass": 3,
+    "wall": 37.833333333333336,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.15820166666666666,
+    "claude_cost": 0.18814416666666667,
+    "pass": 3,
+    "wall": 40.63333333333333,
+    "subagents": 1.0
+   },
+   "paired": true,
+   "saved": -0.08671162146381661
+  },
+  {
+   "task": "t2-report-tests",
+   "tier": "T2",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.34448833333333334,
+    "claude_cost": 0.4125159333333333,
+    "pass": 3,
+    "wall": 92.8,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.37871800000000005,
+    "claude_cost": 0.43187333333333333,
+    "pass": 3,
+    "wall": 106.76666666666667,
+    "subagents": 1.0
+   },
+   "paired": true,
+   "saved": -0.09936379074279267
+  },
+  {
+   "task": "t3-atomic-order-placement",
+   "tier": "T3",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.24458766666666665,
+    "claude_cost": 0.307165,
+    "pass": 3,
+    "wall": 56.93333333333334,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.204688,
+    "claude_cost": 0.25779623333333335,
+    "pass": 3,
+    "wall": 52.96666666666667,
+    "subagents": 0.0
+   },
+   "paired": true,
+   "saved": 0.16313032954782392
+  },
+  {
+   "task": "t3-dedupe-price-parsing",
+   "tier": "T3",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.28369266666666665,
+    "claude_cost": 0.3521224,
+    "pass": 3,
+    "wall": 66.33333333333333,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.290587,
+    "claude_cost": 0.3315248333333334,
+    "pass": 3,
+    "wall": 77.89999999999999,
+    "subagents": 1.0
+   },
+   "paired": true,
+   "saved": -0.024302120369695812
+  },
+  {
+   "task": "t3-discount-stacking",
+   "tier": "T3",
+   "size": "small",
+   "baseline": {
+    "runs": 3,
+    "cost": 0.113701,
+    "claude_cost": 0.14483179999999998,
+    "pass": 3,
+    "wall": 30.566666666666666,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 3,
+    "cost": 0.13998333333333335,
+    "claude_cost": 0.17902686666666667,
+    "pass": 3,
+    "wall": 38.300000000000004,
+    "subagents": 0.0
+   },
+   "paired": true,
+   "saved": -0.23115305347651605
+  }
+ ],
+ "tiers": {
+  "T1": {
+   "tasks": 4,
+   "baseline_cost": 0.6540113333333334,
+   "routed_cost": 0.6197223333333334,
+   "saved": 0.052428755057251863,
+   "claude_reported_saved": 0.05447112783585917,
+   "baseline_pass": 12,
+   "baseline_runs": 12,
+   "routed_pass": 12,
+   "routed_runs": 12,
+   "baseline_wall": 168.5,
+   "routed_wall": 219.89999999999998
+  },
+  "T2": {
+   "tasks": 5,
+   "baseline_cost": 0.9549546666666666,
+   "routed_cost": 1.1002560000000001,
+   "saved": -0.15215521574497104,
+   "claude_reported_saved": -0.08923260451057824,
+   "baseline_pass": 15,
+   "baseline_runs": 15,
+   "routed_pass": 15,
+   "routed_runs": 15,
+   "baseline_wall": 246.2,
+   "routed_wall": 298.0
+  },
+  "T3": {
+   "tasks": 3,
+   "baseline_cost": 0.6419813333333333,
+   "routed_cost": 0.6352583333333334,
+   "saved": 0.010472267106416244,
+   "claude_reported_saved": 0.044485029914304364,
+   "baseline_pass": 9,
+   "baseline_runs": 9,
+   "routed_pass": 9,
+   "routed_runs": 9,
+   "baseline_wall": 153.83333333333334,
+   "routed_wall": 169.16666666666669
+  }
+ },
+ "sizes": {
+  "small": {
+   "tasks": 12,
+   "baseline_cost": 2.2509473333333334,
+   "routed_cost": 2.355236666666667,
+   "saved": -0.04633130761833315,
+   "claude_reported_saved": -0.009111019065065618,
+   "baseline_pass": 36,
+   "baseline_runs": 36,
+   "routed_pass": 36,
+   "routed_runs": 36,
+   "baseline_wall": 568.5333333333334,
+   "routed_wall": 687.0666666666666
+  }
+ },
+ "total": {
+  "tasks": 12,
+  "baseline_cost": 2.2509473333333334,
+  "routed_cost": 2.355236666666667,
+  "saved": -0.04633130761833315,
+  "claude_reported_saved": -0.009111019065065618,
+  "baseline_pass": 36,
+  "baseline_runs": 36,
+  "routed_pass": 36,
+  "routed_runs": 36,
+  "baseline_wall": 568.5333333333334,
+  "routed_wall": 687.0666666666666
+ },
+ "routed_spend": {
+  "claude-opus-5-5": 5.062076800000001,
+  "claude-haiku-5-5": 0.036922,
+  "claude-sonnet-5-5": 1.9667131999999998
+ },
+ "invalid": [],
+ "regressions": []
+}

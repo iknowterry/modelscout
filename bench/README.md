@@ -10,13 +10,17 @@ This benchmark checks whether ModelScout saves money without losing quality. It 
 
 ## Tasks
 
-12 tasks on a small Python project (`fixture/`), written the way a developer would ask:
+16 tasks on a small Python project (`fixture/`), written the way a developer would ask: 12 small ones and 4 large ones.
 
 | Tier | Count | Kind of work |
 |---|---|---|
 | T1 mechanical | 4 | renames, type hints, docstrings, a config option |
 | T2 standard | 5 | a feature with tests, a bug from a stack trace, a CLI subcommand, a CSV column, unit tests |
 | T3 hard | 3 | a planted subtle bug, a de-duplicating refactor, an ordering-sensitive issue |
+| Large T1 | 2 | a field rename across the whole package plus a backward-compatible CSV header, restoring type hints and docstrings in all 11 modules |
+| Large T2 | 2 | a returns/refunds module with CLI and tests, a full test suite for three modules (mutation-checked) |
+
+The large tasks exist because the first full run (`results/20261115-181608`, 72 runs) showed that handing *small* jobs to a subagent doesn't pay on an Opus main model: total cost was 5% higher, at equal pass rates. Briefing and checking a subagent costs the main model about 60% of doing a small job itself. Large jobs are where a handoff should pay, and the benchmark measures that instead of assuming it. `--size small|large` runs one group only.
 
 Each task in `tasks/<id>/` has `task.json` (the prompt), an optional `setup/` (applied before the run, e.g. a planted bug), the hidden `check/` tests, and a reference `solution/`. `validate_tasks.py` proves, without any model, that every check fails before the work and passes with the reference solution. The repo's test suite runs it.
 

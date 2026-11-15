@@ -1,0 +1,15 @@
+{
+ "model": "opus",
+ "repeat": 1,
+ "arms": [
+  "baseline",
+  "routed"
+ ],
+ "tasks": [
+  "t1-rename-function"
+ ],
+ "seed": null,
+ "started": "2026-11-15T18:12:56",
+ "plugin_version": "0.3.11",
+ "claude_version": "2.1.319 (Claude Code)"
+}

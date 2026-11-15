@@ -1,0 +1,8 @@
+{
+  "id": "l1-rename-price-cents",
+  "tier": "T1",
+  "size": "large",
+  "title": "Rename Product.price_cents to list_price_cents everywhere",
+  "prompt": "We're renaming the Product money field from `price_cents` to `list_price_cents`, because `OrderLine.unit_price_cents` keeps getting confused with it. Do the rename across the whole package: the dataclass, inventory, orders, the CLI, CSV import/export and the existing tests (OrderLine.unit_price_cents stays as it is). In the catalog CSV, rename the `price` column to `list_price` on export, but keep old files working: import must accept either header (the `list_price` column wins if both are present). Also add a short \"Catalog CSV format\" section to the README that explains the columns, the `list_price_cents` field and that the old `price` header is still read. No other behaviour should change, and every test must still pass.",
+  "timeout_min": 30
+}
