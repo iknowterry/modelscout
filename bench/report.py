@@ -47,7 +47,9 @@ def summarize(recs):
         row = {"task": tid, "tier": t["tier"]}
         for arm in ("baseline", "routed"):
             rs = t[arm]
+            cc = [r["claude_reported_cost"] for r in rs if isinstance(r.get("claude_reported_cost"), (int, float))]
             row[arm] = {"runs": len(rs), "cost": mean([r["usage"]["cost"] for r in rs]),
+                        "claude_cost": mean(cc) if len(cc) == len(rs) else None,
                         "pass": sum(bool(r["passed"]) for r in rs), "wall": mean([r["wall_s"] for r in rs]),
                         "subagents": mean([len(r["usage"]["agent_calls"]) for r in rs])}
         row["paired"] = bool(t["baseline"] and t["routed"])
@@ -63,7 +65,11 @@ def summarize(recs):
         bn = sum(r["baseline"]["runs"] for r in rs)
         op = sum(r["routed"]["pass"] for r in rs)
         on = sum(r["routed"]["runs"] for r in rs)
+        cb = [r["baseline"]["claude_cost"] for r in rs]
+        co = [r["routed"]["claude_cost"] for r in rs]
+        cc_saved = (1 - sum(co) / sum(cb)) if None not in cb + co and sum(cb) else None
         return {"tasks": len(rs), "baseline_cost": b, "routed_cost": o, "saved": (1 - o / b) if b else None,
+                "claude_reported_saved": cc_saved,
                 "baseline_pass": bp, "baseline_runs": bn, "routed_pass": op, "routed_runs": on,
                 "baseline_wall": sum(r["baseline"]["wall"] or 0 for r in rs),
                 "routed_wall": sum(r["routed"]["wall"] or 0 for r in rs)}
@@ -101,7 +107,9 @@ def markdown(meta, s):
         return "\n".join(out + ["No paired valid runs yet."])
     out += [f"**Overall:** {usd(t['baseline_cost'])} → {usd(t['routed_cost'])} over {t['tasks']} tasks "
             f"(**{pct(t['saved'])} less**). Pass rate {t['baseline_pass']}/{t['baseline_runs']} without "
-            f"ModelScout, {t['routed_pass']}/{t['routed_runs']} with it.", "",
+            f"ModelScout, {t['routed_pass']}/{t['routed_runs']} with it."
+            + (f" Cross-check with Claude Code's own cost figures: {pct(t['claude_reported_saved'])} less."
+               if t.get("claude_reported_saved") is not None else ""), "",
             "| Tier | Tasks | Without ModelScout | With ModelScout | Saved | Pass (without → with) |",
             "|---|---|---|---|---|---|"]
     for tier, a in s["tiers"].items():
