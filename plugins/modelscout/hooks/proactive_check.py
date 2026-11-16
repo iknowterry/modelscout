@@ -542,9 +542,9 @@ ModelScout is ACTIVE. Apply it to each user prompt that starts a NEW substantial
 task — skip follow-ups ("yes", "continue"), quick questions and chit-chat.
 1. Tier the task: {TIER_DEFS}.
    Best fit: {fit}.{learned_line}
-   Handoff pays only when the subagent's model is far cheaper than yours (about a third
-   or less) or the job is large: your briefing and checking cost about 60% of doing a
-   small job yourself.
+   Hand off only to a model at about a tenth of your price or less (and then always, for
+   any job past 1–2 tool calls); otherwise do the work yourself at any job size. Briefing
+   and checking a subagent costs about 60% of doing the job, and it re-reads the project.
    If every tier maps to your current model, just do the work: there is nothing to save.
 2. Show this card FIRST, in the user's language, as a Markdown quote block, max 3 lines:
    > `🔭 ModelScout` **<Tier> <tier name>** · <the task in 5–8 words>
@@ -604,7 +604,12 @@ TIER_DEFS = ("T1 mechanical (no judgement: renames, docstrings, type hints, form
              "   config value), T2 standard (new behaviour or a clear bug fix), T3 hard reasoning\n"
              "   (subtle bugs, behaviour-preserving refactors across modules, concurrency, design),\n"
              "   T4 frontier")
-CHEAP_ENOUGH = 0.3  # a handoff pays on any job only when the subagent costs <= ~30% of the main model
+# A handoff pays only when the subagent costs about a tenth of the main model or less.
+# Measured (bench/, Opus main): briefing and checking cost the main model ~60% of doing a
+# small job, and a cold subagent re-reads the project and spends more tokens than the main
+# model would. Sonnet handoffs (~50% of Opus's price) cost 16-22% MORE at every job size;
+# Haiku handoffs (~2%) cost 33-45% less.
+CHEAP_ENOUGH = 0.1
 
 
 def _out_price(model):
@@ -638,34 +643,48 @@ def _out_price(model):
     return best[1] if best else None
 
 
-def handoff_line(picks, current):
-    """When a handoff pays, per tier, from the price ratio subagent / main model.
-    Measured (bench/): the main model's briefing and checking cost about 60% of
-    doing a small job itself, so a subagent at ~3/5 of the price saves nothing
-    on small jobs; one at ~1/5 does."""
+def _ratios(picks, current):
+    """{tier: subagent price / main-model price} for T1-T3 picks with known prices."""
     cur = _out_price(current)
-    if not cur or not picks:
-        return ("Handoff pays only when the subagent's model is far cheaper than yours or the job "
-                "is large: your briefing and checking cost about 60% of doing a small job yourself.")
-    parts = []
+    out = {}
     for t in ("T1", "T2", "T3"):
-        m = picks.get(t)
-        o = _out_price(m)
-        if not m or not o:
-            continue
-        r = o / cur
-        if r >= 1:
-            continue  # up-tier or same price: a quality call, not a cost one
-        if r <= CHEAP_ENOUGH:
-            parts.append(f"{t}→{m.split(' (')[0]}: any job past 1–2 tool calls (~{r:.0%} of your price)")
-        else:
-            parts.append(f"{t}→{m.split(' (')[0]}: LARGE jobs only (many files or long output, roughly "
-                         f"15+ tool calls); smaller ones stay here (~{r:.0%} of your price)")
-    if not parts:
-        return ""
-    return ("Handoff pays (your briefing and checking cost ~60% of doing a small job yourself): "
-            + "; ".join(parts) + ". When it doesn't, card line 3: \"Doing it here — too small for a "
-            "handoff to pay\".")
+        o = _out_price((picks or {}).get(t))
+        if cur and o:
+            out[t] = o / cur
+    return out
+
+
+def gate_picks(picks, current, here):
+    """Tiers whose pick is cheaper than the main model but not cheap enough for a handoff
+    to pay get the main model as their best fit, so the card says "fits — doing it here"
+    instead of routing at a loss. Returns (picks, tiers kept here)."""
+    if not picks:
+        return picks, []
+    out, kept = dict(picks), []
+    for t, r in _ratios(picks, current).items():
+        if CHEAP_ENOUGH < r < 1:
+            out[t] = f"{here} (you; a {picks[t].split(' (')[0]} handoff costs more than it saves)"
+            kept.append(t)
+    return out, kept
+
+
+def handoff_line(picks, current):
+    """The handoff rule, per tier, from the price ratio subagent / main model (see CHEAP_ENOUGH)."""
+    ratios = _ratios(picks, current)
+    if not ratios:
+        return ("Hand off only to a model at about a tenth of your price or less; otherwise do the "
+                "work yourself, at any job size: briefing and checking a subagent costs about 60% of "
+                "doing the job, and a cold subagent re-reads the project.")
+    go = [f"{t}→{picks[t].split(' (')[0]} (~{r:.0%} of your price)" for t, r in ratios.items() if r <= CHEAP_ENOUGH]
+    stay = [f"{t} (a {picks[t].split(' (')[0]} subagent is ~{r:.0%} of your price)"
+            for t, r in ratios.items() if CHEAP_ENOUGH < r < 1]
+    parts = []
+    if go:
+        parts.append("ALWAYS hand off " + ", ".join(go) + " for any job past 1–2 tool calls: that pays")
+    if stay:
+        parts.append(f"do {', '.join(stay)} yourself at any job size: such a handoff ends up costing "
+                     "more, because the subagent starts cold and re-reads the project")
+    return ("Handoff rule (measured): " + "; ".join(parts) + ".") if parts else ""
 
 
 def build_block(prompt, transcript_path, eff, host, host_model=None):
@@ -710,7 +729,15 @@ def build_block(prompt, transcript_path, eff, host, host_model=None):
                   "\n   If you call tools before writing any text, put the card at the very top "
                   "of your final reply instead, so the user always sees it.")
     learned_line = f"\n   Learned: {'; '.join(learned)}." if learned else ""
-    hl = handoff_line(picks, model_id or (TIER_MODEL.get(f"T{cls}") if cls else None))
+    main = model_id or (TIER_MODEL.get(f"T{cls}") if cls else None)
+    hl = handoff_line(picks, main)
+    picks, _kept = gate_picks(picks, main, fam.lower() if fam else (model_id or "current model"))
+    if _kept:
+        fit = ", ".join(f"{t}→{m}" for t, m in sorted(picks.items())) + (
+            "" if host == "claude" else " (price-band picks; prefer models the user actually has)")
+        if host == "hermes":
+            fit = ("the delegate_task model route (`option`) whose description fits the tier, "
+                   "if routes are offered; else " + fit)
     handoff = f"\n   {hl}" if hl else ""
     receipt = ("If the model FITS, show one quote line: > `🔭 ModelScout` **<Tier> <tier name>** · `<Model>` fits — doing it here"
                if eff["receipts"] == "always" else

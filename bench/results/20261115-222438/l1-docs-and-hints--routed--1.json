@@ -1,0 +1,68 @@
+{
+ "task": "l1-docs-and-hints",
+ "tier": "T1",
+ "size": "large",
+ "arm": "routed",
+ "model": "opus",
+ "n": 1,
+ "started": "2026-11-15T22:30:24",
+ "exit": 0,
+ "session_id": "f3c1453c-083b-45ef-bcb4-2702c14f88f4",
+ "claude_reported_cost": 0.40748488499999996,
+ "is_error": false,
+ "num_turns": 12,
+ "wall_s": 147.7,
+ "passed": false,
+ "checks": {
+  "hidden": {
+   "ok": false,
+   "tail": "d='_', ctx=Load()), value=Constant(value='0.4.0'), simple=1)], type_ignores=[])\n?               ---                                                 -------------------------------------                              ----------\n+ Module(body=[Assign(targets=[Name(id='__version__', ctx=Store())], value=Constant(value='0.4.0'))], type_ignores=[])\n?                           + +                                   +\n : __init__.py: code changed beyond docstrings, annotations and imports\n\n----------------------------------------------------------------------\nRan 8 tests in 0.017s\n\nFAILED (failures=1)\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.006s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l1-docs-and-hints-routed-wav6a1oj-project/f3c1453c-083b-45ef-bcb4-2702c14f88f4.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 10,
+    "cost": 0.30677479999999996,
+    "input": 19,
+    "output": 5962,
+    "cache_write": 28002,
+    "cache_read": 237244
+   },
+   "claude-haiku-5-5": {
+    "requests": 7,
+    "cost": 0.016545785,
+    "input": 12,
+    "output": 18592,
+    "cache_write": 43123,
+    "cache_read": 185821
+   }
+  },
+  "cost": 0.323321,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T1 \u00b7 restore shoplib docstrings/hints",
+    "model": "haiku"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a6b87dee569b76153",
+   "ts": 1794756752,
+   "host": "claude",
+   "tier": "T1",
+   "model": "claude-haiku-5-5",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

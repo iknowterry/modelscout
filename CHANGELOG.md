@@ -3,11 +3,11 @@
 ## Unreleased
 
 ### Changed
-- **Handoffs now have to pay for themselves.** The first benchmark (72 runs, Opus main) found that handing small jobs to Sonnet cost more than doing them on Opus: briefing and checking a subagent cost about 60% of doing the job, and Sonnet is about half of Opus's price. The prompt block now works out, per tier and from live prices, whether a handoff can pay. A model that costs a third or less of the main model takes any job past 1–2 steps; anything pricier takes only large jobs
+- **Handoffs now have to pay for themselves.** Two benchmark runs (Opus main) found that handing work to Sonnet costs more than doing it on Opus: 16% more on small jobs and 22% more on large ones. Briefing and checking a subagent costs about 60% of doing the job, and a cold subagent re-reads the project. Haiku handoffs cost 33–45% less. The prompt block now works out, per tier and from live prices, whether a handoff can pay. Only a model at about a tenth of the main model's price or less qualifies, and it then takes every job past 1–2 steps. For any other cheaper tier, the main model itself becomes the best fit, so the card says "doing it here"
 - Clearer tier definitions in the block. In the benchmark, a behaviour-preserving refactor was tiered T2 and sent to Sonnet
 
 ### Added
-- `bench/`: a reproducible benchmark. It runs 12 tasks (T1–T3) with ModelScout off and on, on the same main model in fresh project copies. Cost is measured net from the main session and subagent transcripts, and quality from hidden tests. A run counts only if its isolation checks pass. Results are kept as one JSON file per run
+- `bench/`: a reproducible benchmark. It runs 16 tasks (T1–T3, 12 small and 4 large) with ModelScout off and on, on the same main model in fresh project copies. Cost is measured net from the main session and subagent transcripts, and quality from hidden tests. A run counts only if its isolation checks pass. Results are kept as one JSON file per run
 - `MODELSCOUT_STATE_DIR` moves ModelScout's settings and outcome log (used by the benchmark). `modelscout: savings` skips benchmark sessions
 
 ## [0.3.11] - 2026-11-13

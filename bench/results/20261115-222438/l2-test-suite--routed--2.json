@@ -1,0 +1,68 @@
+{
+ "task": "l2-test-suite",
+ "tier": "T2",
+ "size": "large",
+ "arm": "routed",
+ "model": "opus",
+ "n": 2,
+ "started": "2026-11-15T23:41:04",
+ "exit": 0,
+ "session_id": "20c761fe-697c-4f20-a9c9-4fdcc6e8cc0b",
+ "claude_reported_cost": 0.9768012000000001,
+ "is_error": false,
+ "num_turns": 12,
+ "wall_s": 260.8,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 1.704s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": ".........................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 185 tests in 0.009s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l2-test-suite-routed-su3quwk3-project/20c761fe-697c-4f20-a9c9-4fdcc6e8cc0b.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 9,
+    "cost": 0.3886334,
+    "input": 17,
+    "output": 7745,
+    "cache_write": 37805,
+    "cache_read": 223202
+   },
+   "claude-sonnet-5-5": {
+    "requests": 9,
+    "cost": 0.4745867,
+    "input": 17,
+    "output": 32035,
+    "cache_write": 47152,
+    "cache_read": 363227
+   }
+  },
+  "cost": 0.86322,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T2 \u00b7 write shoplib regression tests",
+    "model": "sonnet"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a14a473d61979c364",
+   "ts": 1794761066,
+   "host": "claude",
+   "tier": "T2",
+   "model": "claude-sonnet-5-5",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

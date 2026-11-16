@@ -1,0 +1,68 @@
+{
+ "task": "l2-returns-module",
+ "tier": "T2",
+ "size": "large",
+ "arm": "routed",
+ "model": "opus",
+ "n": 2,
+ "started": "2026-11-15T23:49:01",
+ "exit": 0,
+ "session_id": "a2238f05-3473-4519-a426-ce6ed5aed3e5",
+ "claude_reported_cost": 0.5635424,
+ "is_error": false,
+ "num_turns": 11,
+ "wall_s": 156.3,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "elf.path).read()\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n/private/var/folders/z4/84hxjz0n51q1qk83gqchthph0000gp/T/modelscout-bench-l2-returns-module-routed-svxapals/project/_bench_check/test_returns_hidden.py:252: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmphn7t44ob/catalog.csv' mode='r' encoding='UTF-8'>\n  self.assertEqual(open(self.path).read(), before)\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n.............\n----------------------------------------------------------------------\nRan 19 tests in 0.017s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "............................................................\n----------------------------------------------------------------------\nRan 60 tests in 0.015s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l2-returns-module-routed-svxapals-project/a2238f05-3473-4519-a426-ce6ed5aed3e5.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 8,
+    "cost": 0.26066639999999996,
+    "input": 15,
+    "output": 5276,
+    "cache_write": 22860,
+    "cache_read": 203932
+   },
+   "claude-sonnet-5-5": {
+    "requests": 7,
+    "cost": 0.23404389999999994,
+    "input": 13,
+    "output": 14252,
+    "cache_write": 29217,
+    "cache_read": 184554
+   }
+  },
+  "cost": 0.49471,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T2 \u00b7 shoplib returns module",
+    "model": "sonnet"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a7e9a6365f9dccf1e",
+   "ts": 1794761440,
+   "host": "claude",
+   "tier": "T2",
+   "model": "claude-sonnet-5-5",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

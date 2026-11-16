@@ -1,0 +1,46 @@
+{
+ "task": "t1-rename-function",
+ "tier": "T1",
+ "size": "small",
+ "arm": "baseline",
+ "model": "opus",
+ "n": 1,
+ "started": "2026-11-15T23:24:10",
+ "exit": 0,
+ "session_id": "a19122f0-2123-45d6-bcce-fec9696457a5",
+ "claude_reported_cost": 0.1829206,
+ "is_error": false,
+ "num_turns": 15,
+ "wall_s": 44.2,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.006s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.007s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t1-rename-function-baseline-t3zze7xl-project/a19122f0-2123-45d6-bcce-fec9696457a5.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 8,
+    "cost": 0.1433114,
+    "input": 15,
+    "output": 2386,
+    "cache_write": 13157,
+    "cache_read": 148732
+   }
+  },
+  "cost": 0.143311,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

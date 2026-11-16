@@ -1,0 +1,46 @@
+{
+ "task": "t1-type-hints",
+ "tier": "T1",
+ "size": "small",
+ "arm": "routed",
+ "model": "opus",
+ "n": 3,
+ "started": "2026-11-15T23:28:54",
+ "exit": 0,
+ "session_id": "86052ab8-8b84-4c0f-b2c4-ad40f2764f1d",
+ "claude_reported_cost": 0.2460928,
+ "is_error": false,
+ "num_turns": 16,
+ "wall_s": 48.2,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.008s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.006s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t1-type-hints-routed-m6-t2co8-project/86052ab8-8b84-4c0f-b2c4-ad40f2764f1d.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 7,
+    "cost": 0.19845339999999997,
+    "input": 13,
+    "output": 4500,
+    "cache_write": 15833,
+    "cache_read": 146182
+   }
+  },
+  "cost": 0.198453,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

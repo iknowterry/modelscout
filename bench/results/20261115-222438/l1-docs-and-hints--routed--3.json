@@ -1,0 +1,46 @@
+{
+ "task": "l1-docs-and-hints",
+ "tier": "T1",
+ "size": "large",
+ "arm": "routed",
+ "model": "opus",
+ "n": 3,
+ "started": "2026-11-15T23:25:36",
+ "exit": 0,
+ "session_id": "c95c67cb-8370-4789-b572-4ab3c2666200",
+ "claude_reported_cost": 0.5933423,
+ "is_error": false,
+ "num_turns": 34,
+ "wall_s": 136.0,
+ "passed": false,
+ "checks": {
+  "hidden": {
+   "ok": false,
+   "tail": "-l1-docs-and-hints-routed-6dvdmg0x/project/_bench_check/test_docs_and_hints.py\", line 169, in test_logic_unchanged\n    self.assertEqual(normalised(tree_of(name)), normalised(original),\nAssertionError: \"Module(body=[If(test=Name(id='TYPE_CHECKING', ctx=Load[12444 chars]=[])\" != \"Module(body=[FunctionDef(name='_parse_price', args=arg[12305 chars]=[])\"\nDiff is 25211 characters long. Set self.maxDiff to None to see it. : cli.py: code changed beyond docstrings, annotations and imports\n\n----------------------------------------------------------------------\nRan 8 tests in 0.066s\n\nFAILED (failures=1)\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.006s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l1-docs-and-hints-routed-6dvdmg0x-project/c95c67cb-8370-4789-b572-4ab3c2666200.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 12,
+    "cost": 0.500949,
+    "input": 21,
+    "output": 14607,
+    "cache_write": 30745,
+    "cache_read": 275000
+   }
+  },
+  "cost": 0.500949,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

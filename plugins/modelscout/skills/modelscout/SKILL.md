@@ -83,12 +83,13 @@ injected. Then act according to what the host can do:
   deploy, delete, send), 1–2 step jobs, and work that needs the user's answers
   mid-way.
 - **A handoff has to pay for itself.** Briefing a subagent and checking its work
-  costs the main model about 60% of doing a small job itself (measured in
-  `bench/`). So hand off any job past 1–2 steps only when the subagent's model
-  costs about a third or less of yours (Haiku under Opus). When it costs more
-  than that (Sonnet under Opus, about half), hand off only large jobs: many
-  files or long output, roughly 15+ tool calls. The prompt hook spells this out
-  per tier from live prices.
+  costs the main model about 60% of doing a small job itself, and a subagent
+  starts cold and re-reads the project. Measured in `bench/` (Opus main): Sonnet
+  handoffs cost 16–22% more than doing the work on Opus, on small and large jobs
+  alike; Haiku handoffs cost 33–45% less. So hand off to a model at about a tenth
+  of your price or less (Haiku under Opus), and then always, for any job past
+  1–2 steps. Otherwise do the work yourself, whatever its size. The prompt hook
+  spells this out per tier from live prices.
 - **Saving "always" choices:** run `python3 scripts/prefs.py default T1 switch|stay`.
   Chat apps can't save, so honor the choice for the rest of the conversation
   only and say so.

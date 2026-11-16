@@ -1,4 +1,4 @@
-"""The handoff gate: delegate only when the subagent is far cheaper or the job is large."""
+"""The handoff gate: delegate only to a model at about a tenth of the main model's price or less."""
 import sys
 import unittest
 from pathlib import Path
@@ -20,15 +20,16 @@ class Gate(unittest.TestCase):
 
     def test_opus_main(self):
         line = pc.handoff_line(PICKS, "claude-opus-5-5")
-        self.assertIn("T1→haiku: any job", line)
-        self.assertIn("T2→sonnet: LARGE jobs only", line)
-        self.assertNotIn("T3→", line)  # same price: not a cost decision
+        self.assertIn("ALWAYS hand off T1→haiku", line)
+        self.assertIn("do T2 (a sonnet subagent is ~50% of your price) yourself", line)
+        self.assertNotIn("T3", line)  # same price: not a cost decision
+        self.assertNotIn("LARGE", line)  # measured: large jobs don't rescue a Sonnet handoff
 
-    def test_fable_main_sonnet_is_cheap_enough(self):
+    def test_fable_main_only_haiku_pays(self):
         PRICES["claude-fable-5-2"] = 40
         line = pc.handoff_line(PICKS, "claude-fable-5-2")
-        self.assertIn("T2→sonnet: any job", line)
-        self.assertIn("T3→opus: LARGE jobs only", line)
+        self.assertIn("T1→haiku", line)
+        self.assertIn("do T2 (a sonnet subagent is ~25% of your price), T3 (a opus", line)
 
     def test_sonnet_main_up_tier_is_not_gated(self):
         line = pc.handoff_line(PICKS, "claude-sonnet-5-5")
@@ -36,11 +37,18 @@ class Gate(unittest.TestCase):
         self.assertNotIn("T3", line)
 
     def test_unknown_price_gives_general_rule(self):
-        self.assertIn("about 60%", pc.handoff_line(PICKS, "mystery-model"))
+        self.assertIn("about a tenth", pc.handoff_line(PICKS, "mystery-model"))
 
     def test_other_hosts_use_ids(self):
         line = pc.handoff_line({"T1": "gpt-6-luna", "T4": "gpt-6-sol"}, "gpt-6-sol")
-        self.assertIn("T1→gpt-6-luna: any job", line)
+        self.assertIn("ALWAYS hand off T1→gpt-6-luna", line)
+
+    def test_gate_makes_main_model_the_fit(self):
+        picks, kept = pc.gate_picks(PICKS, "claude-opus-5-5", "opus")
+        self.assertEqual(kept, ["T2"])
+        self.assertTrue(picks["T2"].startswith("opus (you"))
+        self.assertEqual(picks["T1"], "haiku")
+        self.assertEqual(pc.gate_picks(None, "claude-opus-5-5", "opus"), (None, []))
 
 
 class BlockCarriesGate(unittest.TestCase):
@@ -49,7 +57,7 @@ class BlockCarriesGate(unittest.TestCase):
         with mock.patch.object(pc.prefs, "action_for", lambda t, e: "switch"):
             b = pc.build_block("add a returns module", None, eff, "claude", "claude-opus-5-5")
         self.assertIn("behaviour-preserving refactors", b)
-        self.assertIn("Handoff pays", b)
+        self.assertIn("Handoff rule", b)
 
 
 if __name__ == "__main__":

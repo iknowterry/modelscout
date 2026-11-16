@@ -1,0 +1,68 @@
+{
+ "task": "t2-cli-low-stock",
+ "tier": "T2",
+ "size": "small",
+ "arm": "routed",
+ "model": "opus",
+ "n": 1,
+ "started": "2026-11-15T22:46:02",
+ "exit": 0,
+ "session_id": "0ce81048-8096-4f6c-93d4-e4cbeeb317e3",
+ "claude_reported_cost": 0.24501239999999994,
+ "is_error": false,
+ "num_turns": 9,
+ "wall_s": 47.7,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.006s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "..................................................\n----------------------------------------------------------------------\nRan 50 tests in 0.013s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-cli-low-stock-routed-7cwj8m2q-project/0ce81048-8096-4f6c-93d4-e4cbeeb317e3.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 6,
+    "cost": 0.1421694,
+    "input": 11,
+    "output": 2414,
+    "cache_write": 14109,
+    "cache_read": 116502
+   },
+   "claude-sonnet-5-5": {
+    "requests": 6,
+    "cost": 0.060364600000000004,
+    "input": 11,
+    "output": 2403,
+    "cache_write": 10710,
+    "cache_read": 95376
+   }
+  },
+  "cost": 0.202534,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T2 \u00b7 add low-stock subcommand",
+    "model": "sonnet"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a4ab071777c17483e",
+   "ts": 1794757590,
+   "host": "claude",
+   "tier": "T2",
+   "model": "claude-sonnet-5-5",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

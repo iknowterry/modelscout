@@ -118,11 +118,11 @@ def markdown(meta, s):
             f"ModelScout, {t['routed_pass']}/{t['routed_runs']} with it."
             + (f" Cross-check with Claude Code's own cost figures: {change(t['claude_reported_saved'])}."
                if t.get("claude_reported_saved") is not None else ""), "",
-            "| Tier | Tasks | Without ModelScout | With ModelScout | Saved | Pass (without → with) |",
+            "| Tier | Tasks | Without ModelScout | With ModelScout | Change | Pass (without → with) |",
             "|---|---|---|---|---|---|"]
     for tier, a in s["tiers"].items():
         out.append(f"| {tier} {TIER_NAMES.get(tier, '')} | {a['tasks']} | {usd(a['baseline_cost'])} | "
-                   f"{usd(a['routed_cost'])} | {pct(a['saved'])} | {a['baseline_pass']}/{a['baseline_runs']} → "
+                   f"{usd(a['routed_cost'])} | {change(a['saved'])} | {a['baseline_pass']}/{a['baseline_runs']} → "
                    f"{a['routed_pass']}/{a['routed_runs']} |")
     if len(s.get("sizes", {})) > 1:
         out += ["", "| Job size | Tasks | Without ModelScout | With ModelScout | Change | Pass (without → with) |",

@@ -20,7 +20,7 @@ This benchmark checks whether ModelScout saves money without losing quality. It 
 | Large T1 | 2 | a field rename across the whole package plus a backward-compatible CSV header, restoring type hints and docstrings in all 11 modules |
 | Large T2 | 2 | a returns/refunds module with CLI and tests, a full test suite for three modules (mutation-checked) |
 
-The large tasks exist because the first full run (`results/20261115-181608`, 72 runs) showed that handing *small* jobs to a subagent doesn't pay on an Opus main model: total cost was 5% higher, at equal pass rates. Briefing and checking a subagent costs the main model about 60% of doing a small job itself. Large jobs are where a handoff should pay, and the benchmark measures that instead of assuming it. `--size small|large` runs one group only.
+The large tasks exist because the first full run (`results/20261115-181608`, 72 runs) showed that handing *small* jobs to a subagent doesn't pay on an Opus main model: total cost was 5% higher, at equal pass rates. Briefing and checking a subagent costs the main model about 60% of doing a small job itself. The second run (`results/20261115-222438`, 96 runs) tested whether large jobs change that, and they don't: Sonnet handoffs cost 16% more on small jobs and 22% more on large ones, because a cold Sonnet subagent re-reads the project and spends more tokens than Opus would. Haiku handoffs cost 33–45% less, but the main model made only 2 of them. Since then, ModelScout hands off only to a model at about a tenth of the main model's price or less, and always does so for mechanical work. Two checks in that run were faulty and have since been fixed: `l1-docs-and-hints` rejected valid hints (`x: str = ...`, `if TYPE_CHECKING:` imports), and `l2-returns-module` didn't say what queries on an unknown order return. Their pass rates in that run don't count. `--size small|large` runs one group only.
 
 Each task in `tasks/<id>/` has `task.json` (the prompt), an optional `setup/` (applied before the run, e.g. a planted bug), the hidden `check/` tests, and a reference `solution/`. `validate_tasks.py` proves, without any model, that every check fails before the work and passes with the reference solution. The repo's test suite runs it.
 
@@ -42,7 +42,7 @@ It spends real tokens: your subscription's usage quota or API credit. Without `-
 python3 bench/validate_tasks.py                              # free: checks the task set
 python3 bench/run.py                                         # free: prints the plan
 python3 bench/run.py --go --tasks <one T1 task id>           # smoke test: 2 runs, confirms isolation
-python3 bench/run.py --go --repeat 3                         # full: 12 tasks × 2 arms × 3 = 72 runs
+python3 bench/run.py --go --repeat 3                         # full: 16 tasks × 2 arms × 3 = 96 runs
 python3 bench/report.py bench/results/<run folder>           # the table (also written to summary.md)
 ```
 

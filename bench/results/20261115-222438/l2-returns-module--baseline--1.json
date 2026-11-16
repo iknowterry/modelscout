@@ -1,0 +1,46 @@
+{
+ "task": "l2-returns-module",
+ "tier": "T2",
+ "size": "large",
+ "arm": "baseline",
+ "model": "opus",
+ "n": 1,
+ "started": "2026-11-16T00:05:12",
+ "exit": 0,
+ "session_id": "0a43dc38-7375-4b6d-8836-2e5c18fa215e",
+ "claude_reported_cost": 0.5397242999999999,
+ "is_error": false,
+ "num_turns": 14,
+ "wall_s": 129.9,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "f.path).read()\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n/private/var/folders/z4/84hxjz0n51q1qk83gqchthph0000gp/T/modelscout-bench-l2-returns-module-baseline-jib5hmwm/project/_bench_check/test_returns_hidden.py:252: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp75145yp2/catalog.csv' mode='r' encoding='UTF-8'>\n  self.assertEqual(open(self.path).read(), before)\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n.............\n----------------------------------------------------------------------\nRan 19 tests in 0.017s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "................................................................\n----------------------------------------------------------------------\nRan 64 tests in 0.026s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l2-returns-module-baseline-jib5hmwm-project/0a43dc38-7375-4b6d-8836-2e5c18fa215e.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 10,
+    "cost": 0.45224419999999993,
+    "input": 19,
+    "output": 12537,
+    "cache_write": 29076,
+    "cache_read": 280241
+   }
+  },
+  "cost": 0.452244,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

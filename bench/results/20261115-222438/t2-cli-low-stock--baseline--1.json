@@ -1,0 +1,46 @@
+{
+ "task": "t2-cli-low-stock",
+ "tier": "T2",
+ "size": "small",
+ "arm": "baseline",
+ "model": "opus",
+ "n": 1,
+ "started": "2026-11-15T22:35:45",
+ "exit": 0,
+ "session_id": "c1b8d4f5-221f-437d-9635-49f6d45c075c",
+ "claude_reported_cost": 0.15623019999999999,
+ "is_error": false,
+ "num_turns": 9,
+ "wall_s": 26.9,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.006s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "................................................\n----------------------------------------------------------------------\nRan 48 tests in 0.010s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-cli-low-stock-baseline-an4lx6n9-project/c1b8d4f5-221f-437d-9635-49f6d45c075c.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 7,
+    "cost": 0.12162080000000002,
+    "input": 14,
+    "output": 1933,
+    "cache_write": 11486,
+    "cache_read": 127374
+   }
+  },
+  "cost": 0.121621,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

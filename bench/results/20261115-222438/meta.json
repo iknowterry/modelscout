@@ -1,0 +1,30 @@
+{
+ "model": "opus",
+ "repeat": 3,
+ "arms": [
+  "baseline",
+  "routed"
+ ],
+ "tasks": [
+  "l1-docs-and-hints",
+  "l1-rename-price-cents",
+  "l2-returns-module",
+  "l2-test-suite",
+  "t1-docstrings",
+  "t1-rename-function",
+  "t1-tax-config",
+  "t1-type-hints",
+  "t2-cancel-crash",
+  "t2-cli-low-stock",
+  "t2-csv-category",
+  "t2-inventory-search",
+  "t2-report-tests",
+  "t3-atomic-order-placement",
+  "t3-dedupe-price-parsing",
+  "t3-discount-stacking"
+ ],
+ "seed": null,
+ "started": "2026-11-15T22:24:38",
+ "plugin_version": "0.3.11",
+ "claude_version": "2.1.319 (Claude Code)"
+}

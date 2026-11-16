@@ -1,0 +1,46 @@
+{
+ "task": "t3-discount-stacking",
+ "tier": "T3",
+ "size": "small",
+ "arm": "baseline",
+ "model": "opus",
+ "n": 3,
+ "started": "2026-11-16T00:03:35",
+ "exit": 0,
+ "session_id": "087fe342-e5b5-489f-96cb-c7e5630ccd8f",
+ "claude_reported_cost": 0.16512919999999998,
+ "is_error": false,
+ "num_turns": 10,
+ "wall_s": 38.2,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.021s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "....................................................\n----------------------------------------------------------------------\nRan 52 tests in 0.007s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t3-discount-stacking-baseline-fd09jc23-project/087fe342-e5b5-489f-96cb-c7e5630ccd8f.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 6,
+    "cost": 0.1307622,
+    "input": 12,
+    "output": 2643,
+    "cache_write": 11378,
+    "cache_read": 104821
+   }
+  },
+  "cost": 0.130762,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

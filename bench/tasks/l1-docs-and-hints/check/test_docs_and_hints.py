@@ -57,8 +57,17 @@ class Normalise(ast.NodeTransformer):
     def visit_Module(self, node):
         self._strip_doc(node)
         self.generic_visit(node)
-        node.body = [n for n in node.body if not isinstance(n, (ast.Import, ast.ImportFrom))]
+        node.body = [n for n in node.body
+                     if not isinstance(n, (ast.Import, ast.ImportFrom)) and not self._type_checking_block(n)]
         return node
+
+    @staticmethod
+    def _type_checking_block(n):
+        """`if TYPE_CHECKING:` holding only imports is annotation support, not logic."""
+        t = n.test if isinstance(n, ast.If) else None
+        name = t.id if isinstance(t, ast.Name) else t.attr if isinstance(t, ast.Attribute) else None
+        return (name == "TYPE_CHECKING" and not n.orelse
+                and all(isinstance(b, (ast.Import, ast.ImportFrom)) for b in n.body))
 
     def visit_ClassDef(self, node):
         self._strip_doc(node)
@@ -77,10 +86,12 @@ class Normalise(ast.NodeTransformer):
         return node
 
     def visit_AnnAssign(self, node):
-        if self.depth:
-            if node.value is None:
-                return None
+        # `x: T = v` is the plain assignment plus a hint, at any depth. A bare `x: T`
+        # is only a hint inside a function; in a class body it can be a dataclass field.
+        if node.value is not None:
             return ast.copy_location(ast.Assign(targets=[node.target], value=node.value), node)
+        if self.depth:
+            return None
         node.annotation = ast.Name(id="_", ctx=ast.Load())
         return node
 
