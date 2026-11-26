@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- When the prompt hook can't tell the main model (headless `claude -p`, or a session's first prompt), the handoff rule used to fall back to a vague "about a tenth of your price" sentence, and the model misjudged Haiku's price and kept every job. The block now spells the rule out per possible main model (Sonnet, Opus, Fable) with real price ratios
+
 ### Changed
 - **Handoffs now have to pay for themselves.** Two benchmark runs (Opus main) found that handing work to Sonnet costs more than doing it on Opus: 16% more on small jobs and 22% more on large ones. Briefing and checking a subagent costs about 60% of doing the job, and a cold subagent re-reads the project. Haiku handoffs cost 33–45% less. The prompt block now works out, per tier and from live prices, whether a handoff can pay. Only a model at about a tenth of the main model's price or less qualifies, and it then takes every job past 1–2 steps. For any other cheaper tier, the main model itself becomes the best fit, so the card says "doing it here"
 - Clearer tier definitions in the block. In the benchmark, a behaviour-preserving refactor was tiered T2 and sent to Sonnet

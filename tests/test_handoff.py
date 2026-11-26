@@ -29,7 +29,7 @@ class Gate(unittest.TestCase):
         PRICES["claude-fable-5-2"] = 40
         line = pc.handoff_line(PICKS, "claude-fable-5-2")
         self.assertIn("T1→haiku", line)
-        self.assertIn("do T2 (a sonnet subagent is ~25% of your price), T3 (a opus", line)
+        self.assertIn("do T2 (a sonnet subagent is ~25% of your price), T3 (an opus", line)
 
     def test_sonnet_main_up_tier_is_not_gated(self):
         line = pc.handoff_line(PICKS, "claude-sonnet-5-5")
@@ -52,6 +52,17 @@ class Gate(unittest.TestCase):
 
 
 class BlockCarriesGate(unittest.TestCase):
+    def test_unknown_main_model_gets_rule_per_model(self):
+        # headless `claude -p` sends no model id: the rule must still be concrete
+        eff = {"mode": "auto", "receipts": "always", "defaults": {}}
+        with mock.patch.object(pc.prefs, "action_for", lambda t, e: "switch"), \
+                mock.patch.object(pc, "_out_price", lambda m: PRICES.get((m or "").split(" (")[0])), \
+                mock.patch.object(pc, "detect_model", lambda tp: None):
+            b = pc.build_block("restore docstrings", None, eff, "claude", None)
+        self.assertIn("If you are Opus: ALWAYS hand off T1→haiku (~2% of your price)", b)
+        self.assertIn("It overrides Best fit", b)
+        self.assertNotIn("about a tenth", b)
+
     def test_block_has_tier_definitions_and_gate(self):
         eff = {"mode": "auto", "receipts": "always", "defaults": {}}
         with mock.patch.object(pc.prefs, "action_for", lambda t, e: "switch"):

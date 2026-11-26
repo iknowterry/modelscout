@@ -676,7 +676,7 @@ def handoff_line(picks, current):
                 "work yourself, at any job size: briefing and checking a subagent costs about 60% of "
                 "doing the job, and a cold subagent re-reads the project.")
     go = [f"{t}→{picks[t].split(' (')[0]} (~{r:.0%} of your price)" for t, r in ratios.items() if r <= CHEAP_ENOUGH]
-    stay = [f"{t} (a {picks[t].split(' (')[0]} subagent is ~{r:.0%} of your price)"
+    stay = [f"{t} ({'an' if picks[t][:1].lower() in 'aeiou' else 'a'} {picks[t].split(' (')[0]} subagent is ~{r:.0%} of your price)"
             for t, r in ratios.items() if CHEAP_ENOUGH < r < 1]
     parts = []
     if go:
@@ -731,6 +731,15 @@ def build_block(prompt, transcript_path, eff, host, host_model=None):
     learned_line = f"\n   Learned: {'; '.join(learned)}." if learned else ""
     main = model_id or (TIER_MODEL.get(f"T{cls}") if cls else None)
     hl = handoff_line(picks, main)
+    if not main and host == "claude":
+        # No model id in the payload (headless `claude -p`, a session's first prompt):
+        # spell the rule out per possible main model rather than as a vague ratio.
+        per = [(f, handoff_line(picks, f)) for f in ("sonnet", "opus", "fable")]
+        per = [f"If you are {f.title()}: {l.removeprefix('Handoff rule (measured): ')}" for f, l in per
+               if l.startswith("Handoff rule")]
+        if per:
+            hl = ("Handoff rule (measured), by your own model. It overrides Best fit: a tier you should do "
+                  "yourself fits your model, so the card says \"fits — doing it here\".\n   " + "\n   ".join(per))
     picks, _kept = gate_picks(picks, main, fam.lower() if fam else (model_id or "current model"))
     if _kept:
         fit = ", ".join(f"{t}→{m}" for t, m in sorted(picks.items())) + (
