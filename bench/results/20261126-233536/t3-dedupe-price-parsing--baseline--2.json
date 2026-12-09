@@ -1,0 +1,46 @@
+{
+ "task": "t3-dedupe-price-parsing",
+ "tier": "T3",
+ "size": "small",
+ "arm": "baseline",
+ "model": "opus",
+ "n": 2,
+ "started": "2026-11-27T00:19:51",
+ "exit": 0,
+ "session_id": "19e99f67-d1c4-450f-af28-9279fb5e4c6c",
+ "claude_reported_cost": 0.34804499999999994,
+ "is_error": false,
+ "num_turns": 16,
+ "wall_s": 57.8,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.007s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...................................................\n----------------------------------------------------------------------\nRan 51 tests in 0.008s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t3-dedupe-price-parsing-baseline-y90e7an--project/19e99f67-d1c4-450f-af28-9279fb5e4c6c.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 10,
+    "cost": 0.28004019999999996,
+    "input": 19,
+    "output": 5845,
+    "cache_write": 22616,
+    "cache_read": 249921
+   }
+  },
+  "cost": 0.28004,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

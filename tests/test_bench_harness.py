@@ -115,6 +115,22 @@ class Harness(unittest.TestCase):
         self.assertGreater(s["total"]["saved"], 0)
         self.assertIn("less", rep.markdown(meta, s))
 
+    def test_routed_run_records_plugin_and_flags_a_mid_run_change(self):
+        task = self.run_mod.load_tasks()[0]
+        out = self.tmp / "out3"
+        out.mkdir()
+        prices = self.run_mod._prices()
+        fp = self.run_mod.plugin_fingerprint()
+        self.assertEqual(set(fp), {"plugin_sha256", "git_head", "git_dirty"})
+        ok = self.run_mod.one_run(task, "routed", "opus", 1, out, prices, keep=False, expect_plugin=fp["plugin_sha256"])
+        self.assertEqual(ok["plugin"]["plugin_sha256"], fp["plugin_sha256"])
+        self.assertTrue(ok["valid"], ok["problems"])
+        bad = self.run_mod.one_run(task, "routed", "opus", 2, out, prices, keep=False, expect_plugin="0" * 16)
+        self.assertFalse(bad["valid"])
+        self.assertIn("mixed treatment", "; ".join(bad["problems"]))
+        base = self.run_mod.one_run(task, "baseline", "opus", 1, out, prices, keep=False, expect_plugin="0" * 16)
+        self.assertTrue(base["valid"], base["problems"])  # the baseline arm doesn't load the plugin
+
     def test_routed_run_without_block_is_invalid(self):
         task = self.run_mod.load_tasks()[0]
         out = self.tmp / "out2"

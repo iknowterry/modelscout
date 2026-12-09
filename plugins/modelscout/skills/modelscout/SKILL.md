@@ -54,7 +54,7 @@ quick questions.
 
 ```markdown
 > `🔭 ModelScout` **T1 mechanical** · rename a field across 40 files
-> Best fit: `Haiku` — pattern edits need no deep reasoning · ~1/5 of Opus quota
+> Best fit: `Haiku` — pattern edits need no deep reasoning · ~2% of Opus
 > → ⚡ Routing to a `Haiku` subagent
 ```
 
@@ -80,7 +80,7 @@ injected. Then act according to what the host can do:
 - Routing works up-tier as well as down: a T3 task in an economy-model session
   goes to a stronger model. A T4 task in an Opus session goes to a `fable` subagent when the host offers one.
 - Keep these on the main model: destructive or outward-facing steps (push,
-  deploy, delete, send), 1–2 step jobs, and work that needs the user's answers
+  deploy, delete, send), 1–2 step jobs (one edit or command with no file reads first; read + edit + test is not one), and work that needs the user's answers
   mid-way.
 - **A handoff has to pay for itself.** Briefing a subagent and checking its work
   costs the main model about 60% of doing a small job itself, and a subagent

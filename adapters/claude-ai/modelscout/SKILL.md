@@ -17,7 +17,7 @@ quick questions. Tier the task (see Step 2) and compare it with the model
 this chat runs on. Write the card in the user's language, in 2–3 lines:
 
 > `🔭 ModelScout` **T1 mechanical** · translate the deck notes
-> Best fit: `Haiku` — straight translation needs no deep reasoning · ~1/5 of Opus quota
+> Best fit: `Haiku` — straight translation needs no deep reasoning · ~2% of Opus
 > → ⚡ Continuing here · switch to `Haiku` in the model picker to save quota on tasks like this
 
 Keep the quote block, the code-styled `🔭 ModelScout` badge and the bold tier:

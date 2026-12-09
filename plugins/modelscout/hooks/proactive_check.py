@@ -60,10 +60,17 @@ T3 = re.compile(r"(\b(architect\w*|system design|design (a|the|our) \w+ system|d
                 r"concurren\w*|scalab\w*|investigat\w*|diagnos\w*|redesign|rewrite|audit\w*|code review|"
                 r"review (this|the|my|our) (pr|code|diff|plugin|design|change\w*|patch|codebase))\b)|"
                 r"ออกแบบ|บั๊ก|ดีบัก|วิเคราะห์|กลยุทธ์|สถาปัตยกรรม|ตรวจสอบ|รีวิวโค้ด", re.I)
-T1 = re.compile(r"(\b(rename|typos?|spelling|reformat|format(ting)?|lint|prettier|sort|alphabeti\w*|"
-                r"translate|convert|bump|changelog|commit|boilerplate|docstrings?|comments?|"
-                r"regex|csv|grep|list (all|the)|find (all|every)|fix (the )?imports?|"
-                r"update (the )?version|summari[sz]e)\b)|แปล|คำผิด|จัดรูปแบบ|สรุป", re.I)
+# Strong T1 words name the whole job (a rename, docstrings, type hints), so they count at any
+# prompt length: long prompts for these are just thorough specs (bench l1-* tasks). Weak ones
+# ("csv", "format", "summarize") also turn up in T2/T3 specs, so they count only in short prompts.
+T1_STRONG = re.compile(r"(\b(renam(e|es|ed|ing)|typos?|spelling|reformat\w*|docstrings?|"
+                       r"type (hints?|annotations?)|annotate|prettier|alphabeti\w*)\b)|คำผิด|จัดรูปแบบ",
+                       re.I)
+T1 = re.compile(T1_STRONG.pattern + r"|(\b(format(ting)?|lint|sort|translate|convert|bump|"
+                r"changelog|commit|fix (the )?imports?|update (the )?version|"
+                r"boilerplate|comments?|regex|csv|grep|list (all|the)|find (all|every)|"
+                r"summari[sz]e)\b)|แปล|สรุป", re.I)
+T1_WEAK_MAX_CHARS = 400
 
 FAMILIES = (("haiku", "Haiku", 1), ("sonnet", "Sonnet", 2), ("opus", "Opus", 3),
             ("fable", "Fable", 4), ("mythos", "Mythos", 4))
@@ -115,9 +122,14 @@ def guess_tier(prompt):
         m = rx.search(prompt)
         if m:
             return tier, m.group(0).strip()
-    m = T1.search(prompt)
-    if m and len(prompt) < 400:
+    m = T1_STRONG.search(prompt)
+    if m:
         return "T1", m.group(0).strip()
+    m = T1.search(prompt)
+    if m and len(prompt) < T1_WEAK_MAX_CHARS:
+        return "T1", m.group(0).strip()
+    if m:
+        return "T2", f"weak T1 word '{m.group(0).strip()}' in a long prompt"
     return "T2", "no strong keywords"
 
 
@@ -279,8 +291,9 @@ switch → DO NOT ask; delegate now. Call the Agent tool with model="<best-fit>"
   Separable parts: one right-sized subagent per part. Up-tier works too
   (T3 task on a Haiku/Sonnet session → an "opus" subagent).
   Keep the work here (card line 3: "Doing it here — <reason>") only for a
-  1–2 tool-call job, destructive/outward-facing steps (push, deploy, delete,
-  send, pay), or work that needs the user's answers mid-way.""",
+  1–2 tool-call job (one edit or command you can make without reading files
+  first; read a file + edit it + run the tests is NOT one), destructive or
+  outward-facing steps (push, deploy, delete, send, pay), or work that needs the user's answers mid-way.""",
     "ask": """\
 ask → before working, call AskUserQuestion once (header "ModelScout"), question
   "<Tier> <tier name> task — <why>. Who should do it?", options in order:
@@ -304,8 +317,9 @@ switch → if this host lets you start a subagent on a chosen model, delegate th
   whose description matches the tier (the routes listed in delegate_task are
   the user's own; their models are the real best-fit choices).
   Keep the work here (card line 3: "Doing it here — <reason>") only for a
-  1–2 tool-call job, destructive/outward-facing steps, or work that needs the
-  user's answers mid-way. With no way to pick a model, give the exact command
+  1–2 tool-call job (one edit or command you can make without reading files
+  first; read a file + edit it + run the tests is NOT one), destructive or
+  outward-facing steps, or work that needs the user's answers mid-way. With no way to pick a model, give the exact command
   to switch (e.g. "/model <id>") on card line 3 and continue on the current
   model without waiting.""",
     "ask": """\
@@ -512,7 +526,8 @@ switch → delegate now: call spawn_subagent with `model` set to the best-fit
   yourself and say so. Do it here instead (card line 3: "Doing it here —
   <reason>") when spawn_subagent offers no `model` argument, the best fit is
   your current model, the model is not in your picker, or for a 1–2 tool-call
-  job, destructive/outward-facing steps, or work that needs the user's answers.""",
+  job (one edit or command needing no file reads first; read + edit + test is
+  NOT one), destructive/outward-facing steps, or work that needs the user's answers.""",
     "ask": RULES_OTHER["ask"],
     "stay": RULES_OTHER["stay"],
 }
@@ -680,7 +695,8 @@ def handoff_line(picks, current):
             for t, r in ratios.items() if CHEAP_ENOUGH < r < 1]
     parts = []
     if go:
-        parts.append("ALWAYS hand off " + ", ".join(go) + " for any job past 1–2 tool calls: that pays")
+        parts.append("ALWAYS hand off " + ", ".join(go) + " for any job past 1–2 tool calls (read + edit + test is "
+                     "already past it): that pays")
     if stay:
         parts.append(f"do {', '.join(stay)} yourself at any job size: such a handoff ends up costing "
                      "more, because the subagent starts cold and re-reads the project")
@@ -761,7 +777,7 @@ guess: the model id in your own system prompt always wins.
 2. Show this card FIRST, in the user's language, as a Markdown quote block
    (keep the backticks and bold exactly; they make it stand out), max 3 lines:
    > `🔭 ModelScout` **<Tier> <tier name>** · <the task in 5–8 words>
-   > Best fit: `<Model>` — <why, one clause> · <quota/cost vs current, e.g. "~1/5 of Opus">
+   > Best fit: `<Model>` — <why, one clause> · <quota/cost vs current, from the handoff rule above, e.g. "~2% of Opus">
    > → ⚡ <what happens next>
    {receipt}{final_card}
 3. On a mismatch, act per on-mismatch for the tier you chose:

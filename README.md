@@ -93,7 +93,7 @@ model:
 > **Claude:**
 >
 > > `🔭 ModelScout` **T1 mechanical** · rename a field across files\
-> > Best fit: `Haiku` — pattern edits need no deep reasoning · ~1/5 of Opus quota\
+> > Best fit: `Haiku` — pattern edits need no deep reasoning · ~2% of Opus\
 > > → ⚡ Routing to a `Haiku` subagent
 >
 > …✓ 43 files updated, verified, imports compile.

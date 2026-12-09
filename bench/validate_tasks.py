@@ -7,9 +7,9 @@ For every task under bench/tasks/:
   2. fixture + setup  -> the hidden check must FAIL (task not already done).
   3. fixture + setup + solution -> the hidden check AND the visible tests PASS.
 Also asserts the fixture's own tests pass and that there are exactly
-4 / 5 / 3 SMALL tasks in tiers T1 / T2 / T3. A task is small unless its
+3 / 6 / 3 SMALL tasks in tiers T1 / T2 / T3. A task is small unless its
 task.json says "size": "large"; large tasks are validated the same way but
-are not counted towards the 4 / 5 / 3.
+are not counted towards the 3 / 6 / 3.
 
 Exit status is non-zero if anything is wrong.
 """
@@ -28,7 +28,7 @@ from pathlib import Path
 BENCH = Path(__file__).resolve().parent
 FIXTURE = BENCH / "fixture"
 TASKS = BENCH / "tasks"
-EXPECTED_TIERS = {"T1": 4, "T2": 5, "T3": 3}
+EXPECTED_TIERS = {"T1": 3, "T2": 6, "T3": 3}  # t2-tax-config was T1 until round 3 (the model rightly tiered it T2)
 REQUIRED = {"id": str, "tier": str, "title": str, "prompt": str, "timeout_min": int}
 OPTIONAL = {"visible_tests_may_fail_before": bool, "size": str}
 SIZES = ("small", "large")

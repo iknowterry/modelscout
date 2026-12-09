@@ -29,7 +29,7 @@ codex plugin marketplace add iknowterry/modelscout && codex plugin add modelscou
 For each new, substantial prompt, ModelScout first shows a short card:
 
 > `🔭 ModelScout` **T1 mechanical** · rename a field across 40 files\
-> Best fit: `claude-haiku-4.5` — pattern edits need no deep reasoning · ~1/5 of the current model's cost\
+> Best fit: `claude-haiku-4.5` — pattern edits need no deep reasoning · ~2% of Opus\
 > → ⚡ Delegating to a light-model subagent
 
 Then it acts on your default for that tier:

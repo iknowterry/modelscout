@@ -18,6 +18,9 @@ Isolation
     your installed plugins, user hooks and MCP servers are not loaded; only the
     routed arm adds --plugin-dir plugins/modelscout. A run is marked INVALID if
     the baseline transcript contains ModelScout's block or the routed one lacks it.
+  - The routed arm loads the plugin live from this repo, so each routed record
+    stores a hash of the plugin files plus the git commit. A run whose plugin
+    differs from the one at the start (a commit or edit mid-bench) is INVALID.
   - MODELSCOUT_STATE_DIR points ModelScout's settings and outcome log at the
     run's own folder, so your real settings and learning are untouched.
   - Work happens in a temp copy whose path contains "modelscout-bench"; your
@@ -39,6 +42,7 @@ Usage
   python3 bench/report.py bench/results/<run>   # the table
 """
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -196,7 +200,19 @@ def outcomes_of(state):
         return []
 
 
-def one_run(task, arm, model, n, out_dir, prices, keep):
+def plugin_fingerprint():
+    """What the routed arm loads: a hash of every plugin file (catches uncommitted edits),
+    plus the git commit and whether the plugin folder differs from it."""
+    h = hashlib.sha256()
+    for f in sorted(PLUGIN.rglob("*")):
+        if f.is_file() and "__pycache__" not in f.parts:
+            h.update(str(f.relative_to(PLUGIN)).encode() + b"\0" + f.read_bytes() + b"\0")
+    git = lambda *a: subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True).stdout.strip()
+    return {"plugin_sha256": h.hexdigest()[:16], "git_head": git("rev-parse", "--short", "HEAD") or None,
+            "git_dirty": bool(git("status", "--porcelain", "--", str(PLUGIN)))}
+
+
+def one_run(task, arm, model, n, out_dir, prices, keep, expect_plugin=None):
     root = Path(tempfile.mkdtemp(prefix=f"modelscout-bench-{task['id']}-{arm}-"))
     proj, state = prepare(task, root)
     env = dict(os.environ, MODELSCOUT_STATE_DIR=str(state))
@@ -205,6 +221,8 @@ def one_run(task, arm, model, n, out_dir, prices, keep):
     timeout = int(task.get("timeout_min", 20)) * 60
     rec = {"task": task["id"], "tier": task["tier"], "size": task.get("size", "small"), "arm": arm, "model": model, "n": n,
            "started": datetime.now().isoformat(timespec="seconds")}
+    if arm == "routed":
+        rec["plugin"] = plugin_fingerprint()
     try:
         p = subprocess.run(claude_cmd(task, arm, model), cwd=proj, env=env, capture_output=True,
                            text=True, timeout=timeout)
@@ -234,6 +252,8 @@ def one_run(task, arm, model, n, out_dir, prices, keep):
         problems.append("ModelScout block present in the baseline arm")
     elif arm == "routed" and not rec["usage"]["has_block"]:
         problems.append("ModelScout block missing in the routed arm (plugin did not load)")
+    if arm == "routed" and expect_plugin and rec["plugin"]["plugin_sha256"] != expect_plugin:
+        problems.append("plugin files changed since the bench started (mixed treatment)")
     rec["valid"] = not problems
     rec["problems"] = problems
     (out_dir / f"{task['id']}--{arm}--{n}.json").write_text(json.dumps(rec, indent=1))
@@ -276,16 +296,18 @@ def main(argv=None):
         return 2
     out_dir = BENCH / "results" / datetime.now().strftime("%Y%m%d-%H%M%S")
     out_dir.mkdir(parents=True)
+    fp = plugin_fingerprint()
     (out_dir / "meta.json").write_text(json.dumps({
         "model": a.model, "repeat": a.repeat, "arms": arms, "tasks": [t["id"] for t in tasks],
         "seed": a.seed, "started": datetime.now().isoformat(timespec="seconds"),
         "plugin_version": json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text()).get("version"),
         "claude_version": subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip(),
+        "plugin": fp,
     }, indent=1))
     prices = _prices()
     for i, (t, arm, n) in enumerate(plan, 1):
         print(f"[{i}/{len(plan)}] {t['id']} · {arm} · #{n} …", end=" ", flush=True)
-        r = one_run(t, arm, a.model, n, out_dir, prices, a.keep)
+        r = one_run(t, arm, a.model, n, out_dir, prices, a.keep, expect_plugin=fp["plugin_sha256"])
         cost = r["usage"]["cost"] if r.get("usage") else None
         print(("PASS" if r["passed"] else "FAIL") + (f" · ${cost:.3f}" if cost is not None else "")
               + f" · {r['wall_s']}s" + ("" if r["valid"] else f" · INVALID: {'; '.join(r['problems'])}"))

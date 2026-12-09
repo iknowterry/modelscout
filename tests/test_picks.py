@@ -122,6 +122,38 @@ class Tiers(unittest.TestCase):
             self.assertEqual(pc.guess_tier(p.lower())[0], "T3", p)
         self.assertNotEqual(pc.guess_tier("review the weather in a sentence")[0], "T3")
 
+    def test_strong_t1_words_count_in_long_prompts(self):
+        pad = " Keep behaviour the same and make sure the existing tests still pass." * 8  # > 400 chars
+        for p in ("Put the docstrings back in every module.", "We're renaming price_cents to list_price_cents.",
+                  "Add type hints to csvio.py.", "Fix the typos in the README.", "Annotate every function."):
+            self.assertEqual(pc.guess_tier(p + pad)[0], "T1", p)
+            self.assertEqual(pc.guess_tier(p)[0], "T1", p)
+
+    def test_weak_t1_words_only_in_short_prompts(self):
+        pad = " The rows must keep their order and the totals must stay exact to the cent." * 6
+        self.assertEqual(pc.guess_tier("convert this csv to json")[0], "T1")
+        for p in ("Add a category column to the CSV export.", "Summarize stock levels in the report.",
+                  "Fix the imports and bump the version."):
+            tier, basis = pc.guess_tier(p + pad)
+            self.assertEqual(tier, "T2", p)
+            self.assertIn("weak T1 word", basis)  # not the misleading "no strong keywords"
+
+    def test_bench_prompts_get_their_tier_or_a_safe_one(self):
+        """Every bench T1 prompt is hinted T1; no T2/T3 prompt is hinted T1 (a Haiku handoff
+        of real work is the costly mistake)."""
+        for f in sorted((PLUGIN.parent.parent / "bench" / "tasks").glob("*/task.json")):
+            t = json.loads(f.read_text())
+            got = pc.guess_tier(t["prompt"])[0]
+            if t["tier"] == "T1":
+                self.assertEqual(got, "T1", t["id"])
+            else:
+                self.assertNotEqual(got, "T1", t["id"])
+
+    def test_card_example_and_small_job_rule(self):
+        blk = pc.build_block("add type hints to csvio.py", None, pc.prefs.effective(), "claude")
+        self.assertNotIn("1/5", blk)
+        self.assertIn("read + edit + test", blk)
+
 
 if __name__ == "__main__":
     unittest.main()

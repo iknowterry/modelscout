@@ -1,0 +1,46 @@
+{
+ "task": "t2-inventory-search",
+ "tier": "T2",
+ "size": "small",
+ "arm": "routed",
+ "model": "opus",
+ "n": 2,
+ "started": "2026-11-26T23:49:04",
+ "exit": 0,
+ "session_id": "84a80c15-ceed-4a44-9e79-c3dba08a63f8",
+ "claude_reported_cost": 0.1722403,
+ "is_error": false,
+ "num_turns": 8,
+ "wall_s": 33.2,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.000s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 0.007s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-inventory-search-routed-3okpd7ao-project/84a80c15-ceed-4a44-9e79-c3dba08a63f8.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 5,
+    "cost": 0.13285280000000002,
+    "input": 10,
+    "output": 2425,
+    "cache_write": 13081,
+    "cache_read": 94539
+   }
+  },
+  "cost": 0.132853,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}
