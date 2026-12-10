@@ -1,6 +1,6 @@
 {
   "name": "modelscout",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "icon": "./assets/icon.png",
   "description": "Cuts token costs and makes subscription usage limits last longer. Knows which AI models you actually have (keys and subscriptions, live pricing), picks the right one for every task, routes it to a best-fit subagent, learns from weak results, and proves what that saved. One open Agent Skills plugin for Claude Code, Codex, ChatGPT, Gemini CLI, Hermes and Grok Build.",
   "author": {

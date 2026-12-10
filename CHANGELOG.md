@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## [0.3.13] - 2026-12-10
+
+Benchmark (round 5, 16 tasks × 3 runs): Opus main 5% cheaper overall, 48/48 passing in both arms; Sonnet main 8% cheaper, T1 jobs 31% cheaper. The extra first-request prompt tokens on T2/T3 jobs fell from ~1,900 to ~980. A Sonnet re-run of the two tasks that failed showed the same pass rate with and without ModelScout (13/16).
 
 ### Changed
 - Prompts hinted T2/T3 in Claude Code get a short block (~1,300 characters instead of ~3,700) when no T2/T3 handoff can pay for the main model, which on Claude is always. In round 4 the extra prompt tokens on such tasks cost 3–4% more than no ModelScout; the work stays on the main model either way. The short block keeps the full T1 handoff procedure, for mechanical jobs the keyword hint misses, and the up-tier route. T1 and T4 hints, ask/stay defaults, learned bumps and other hosts keep the full block
