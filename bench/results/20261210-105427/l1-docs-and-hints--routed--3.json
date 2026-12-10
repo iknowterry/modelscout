@@ -1,0 +1,78 @@
+{
+ "task": "l1-docs-and-hints",
+ "tier": "T1",
+ "size": "large",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 3,
+ "started": "2026-12-10T11:39:24",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "625cd422-32f7-427d-b56e-69d805b5e402",
+ "claude_reported_cost": 0.10678593,
+ "is_error": false,
+ "num_turns": 2,
+ "wall_s": 138.6,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.033s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l1-docs-and-hints-routed-9-frhfqw-project/625cd422-32f7-427d-b56e-69d805b5e402.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 4,
+    "cost": 0.0633685,
+    "input": 10,
+    "output": 1850,
+    "cache_write": 12589,
+    "cache_read": 133760
+   },
+   "claude-haiku-5-5": {
+    "requests": 11,
+    "cost": 0.024533929999999995,
+    "input": 22,
+    "output": 27889,
+    "cache_write": 45724,
+    "cache_read": 487173
+   }
+  },
+  "cost": 0.087902,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T1 \u00b7 restore shoplib docstrings/types",
+    "model": "haiku"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a0aad21fc8381512c",
+   "ts": 1796877573,
+   "host": "claude",
+   "tier": "T1",
+   "model": "claude-haiku-5-5",
+   "status": "pending"
+  },
+  {
+   "ts": 1796877692,
+   "ref": "a0aad21fc8381512c",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

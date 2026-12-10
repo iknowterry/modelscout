@@ -1,0 +1,51 @@
+{
+ "task": "l1-rename-price-cents",
+ "tier": "T1",
+ "size": "large",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 2,
+ "started": "2026-12-10T11:03:49",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "4c935a64-8a7c-4cbb-87a2-fbaa13b4bc2c",
+ "claude_reported_cost": 0.22033019999999998,
+ "is_error": false,
+ "num_turns": 30,
+ "wall_s": 43.9,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.005s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "..................................................\n----------------------------------------------------------------------\nRan 50 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l1-rename-price-cents-routed--x8a2u1b-project/4c935a64-8a7c-4cbb-87a2-fbaa13b4bc2c.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 8,
+    "cost": 0.1771467,
+    "input": 15,
+    "output": 7329,
+    "cache_write": 28789,
+    "cache_read": 318542
+   }
+  },
+  "cost": 0.177147,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

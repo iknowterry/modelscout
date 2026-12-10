@@ -1,0 +1,78 @@
+{
+ "task": "t1-type-hints",
+ "tier": "T1",
+ "size": "small",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 2,
+ "started": "2026-12-10T11:38:37",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "2b304341-d466-4e0d-9121-37aa8538b5ae",
+ "claude_reported_cost": 0.091362985,
+ "is_error": false,
+ "num_turns": 3,
+ "wall_s": 47.1,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.009s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t1-type-hints-routed-zllbufcw-project/2b304341-d466-4e0d-9121-37aa8538b5ae.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 5,
+    "cost": 0.0632214,
+    "input": 12,
+    "output": 1363,
+    "cache_write": 13043,
+    "cache_read": 169599
+   },
+   "claude-haiku-5-5": {
+    "requests": 9,
+    "cost": 0.008577085,
+    "input": 18,
+    "output": 6045,
+    "cache_write": 20709,
+    "cache_read": 296416
+   }
+  },
+  "cost": 0.071798,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T1 \u00b7 type hints csvio.py",
+    "model": "haiku"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a8888e7b9a22e86dc",
+   "ts": 1796877523,
+   "host": "claude",
+   "tier": "T1",
+   "model": "claude-haiku-5-5",
+   "status": "pending"
+  },
+  {
+   "ts": 1796877556,
+   "ref": "a8888e7b9a22e86dc",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

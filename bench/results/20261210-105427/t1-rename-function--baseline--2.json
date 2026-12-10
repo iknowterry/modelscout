@@ -1,0 +1,46 @@
+{
+ "task": "t1-rename-function",
+ "tier": "T1",
+ "size": "small",
+ "arm": "baseline",
+ "model": "sonnet",
+ "n": 2,
+ "started": "2026-12-10T11:05:24",
+ "exit": 0,
+ "session_id": "80b888c5-bdbf-40b3-89d6-2b545fbc3f24",
+ "claude_reported_cost": 0.0899835,
+ "is_error": false,
+ "num_turns": 18,
+ "wall_s": 19.7,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.006s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.006s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t1-rename-function-baseline-rroz0au2-project/80b888c5-bdbf-40b3-89d6-2b545fbc3f24.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 4,
+    "cost": 0.072,
+    "input": 7,
+    "output": 2952,
+    "cache_write": 11989,
+    "cache_read": 124935
+   }
+  },
+  "cost": 0.072,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

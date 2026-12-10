@@ -1,0 +1,51 @@
+{
+ "task": "l2-returns-module",
+ "tier": "T2",
+ "size": "large",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 3,
+ "started": "2026-12-10T11:18:50",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "3da9a520-0597-462a-a252-6cc6986bed4c",
+ "claude_reported_cost": 0.28242569999999995,
+ "is_error": false,
+ "num_turns": 13,
+ "wall_s": 67.4,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "elf.path).read()\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n/private/var/folders/z4/84hxjz0n51q1qk83gqchthph0000gp/T/modelscout-bench-l2-returns-module-routed-jnp810l8/project/_bench_check/test_returns_hidden.py:252: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpm6a7jams/catalog.csv' mode='r' encoding='UTF-8'>\n  self.assertEqual(open(self.path).read(), before)\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n.............\n----------------------------------------------------------------------\nRan 19 tests in 0.016s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................................\n----------------------------------------------------------------------\nRan 63 tests in 0.019s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l2-returns-module-routed-jnp810l8-project/3da9a520-0597-462a-a252-6cc6986bed4c.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 8,
+    "cost": 0.23377169999999997,
+    "input": 16,
+    "output": 11478,
+    "cache_write": 32436,
+    "cache_read": 378697
+   }
+  },
+  "cost": 0.233772,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

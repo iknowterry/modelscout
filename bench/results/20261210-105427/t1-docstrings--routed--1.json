@@ -1,0 +1,78 @@
+{
+ "task": "t1-docstrings",
+ "tier": "T1",
+ "size": "small",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 1,
+ "started": "2026-12-10T11:50:46",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "3672d265-c672-4407-8262-ac5c4a4d81b0",
+ "claude_reported_cost": 0.08576529000000001,
+ "is_error": false,
+ "num_turns": 3,
+ "wall_s": 29.9,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.007s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.006s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t1-docstrings-routed-tej6guwe-project/3672d265-c672-4407-8262-ac5c4a4d81b0.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 5,
+    "cost": 0.0588157,
+    "input": 12,
+    "output": 1084,
+    "cache_write": 12413,
+    "cache_read": 169192
+   },
+   "claude-haiku-5-5": {
+    "requests": 7,
+    "cost": 0.008330090000000002,
+    "input": 14,
+    "output": 3716,
+    "cache_write": 36742,
+    "cache_read": 187794
+   }
+  },
+  "cost": 0.067146,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T1 \u00b7 docstrings orders.py",
+    "model": "haiku"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a5dce5f2464c0c769",
+   "ts": 1796878251,
+   "host": "claude",
+   "tier": "T1",
+   "model": "claude-haiku-5-5",
+   "status": "pending"
+  },
+  {
+   "ts": 1796878270,
+   "ref": "a5dce5f2464c0c769",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

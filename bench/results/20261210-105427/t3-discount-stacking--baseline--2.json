@@ -1,0 +1,46 @@
+{
+ "task": "t3-discount-stacking",
+ "tier": "T3",
+ "size": "small",
+ "arm": "baseline",
+ "model": "sonnet",
+ "n": 2,
+ "started": "2026-12-10T11:56:05",
+ "exit": 0,
+ "session_id": "fb36fbb7-8622-4565-8893-0c91a4395893",
+ "claude_reported_cost": 0.0682925,
+ "is_error": false,
+ "num_turns": 7,
+ "wall_s": 13.5,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.019s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.006s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t3-discount-stacking-baseline-sg0u5xyw-project/fb36fbb7-8622-4565-8893-0c91a4395893.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 5,
+    "cost": 0.05373950000000001,
+    "input": 10,
+    "output": 1341,
+    "cache_write": 9702,
+    "cache_read": 160545
+   }
+  },
+  "cost": 0.05374,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

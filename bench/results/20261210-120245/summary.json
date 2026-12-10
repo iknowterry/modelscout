@@ -1,0 +1,111 @@
+{
+ "rows": [
+  {
+   "task": "t2-csv-category",
+   "tier": "T2",
+   "size": "small",
+   "baseline": {
+    "runs": 5,
+    "cost": 0.0741068,
+    "claude_cost": 0.09245096,
+    "pass": 2,
+    "wall": 26.619999999999997,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 5,
+    "cost": 0.07959920000000001,
+    "claude_cost": 0.09997592,
+    "pass": 4,
+    "wall": 25.8,
+    "subagents": 0.0
+   },
+   "paired": true,
+   "saved": -0.0741146561449153
+  },
+  {
+   "task": "t3-dedupe-price-parsing",
+   "tier": "T3",
+   "size": "small",
+   "baseline": {
+    "runs": 5,
+    "cost": 0.1139686,
+    "claude_cost": 0.13974744,
+    "pass": 5,
+    "wall": 41.12,
+    "subagents": 0.0
+   },
+   "routed": {
+    "runs": 5,
+    "cost": 0.1273598,
+    "claude_cost": 0.15600552,
+    "pass": 5,
+    "wall": 41.04,
+    "subagents": 0.0
+   },
+   "paired": true,
+   "saved": -0.11749903043469856
+  }
+ ],
+ "tiers": {
+  "T2": {
+   "tasks": 1,
+   "baseline_cost": 0.0741068,
+   "routed_cost": 0.07959920000000001,
+   "saved": -0.0741146561449153,
+   "claude_reported_saved": -0.0813940709755745,
+   "baseline_pass": 2,
+   "baseline_runs": 5,
+   "routed_pass": 4,
+   "routed_runs": 5,
+   "baseline_wall": 26.619999999999997,
+   "routed_wall": 25.8
+  },
+  "T3": {
+   "tasks": 1,
+   "baseline_cost": 0.1139686,
+   "routed_cost": 0.1273598,
+   "saved": -0.11749903043469856,
+   "claude_reported_saved": -0.11633901844642036,
+   "baseline_pass": 5,
+   "baseline_runs": 5,
+   "routed_pass": 5,
+   "routed_runs": 5,
+   "baseline_wall": 41.12,
+   "routed_wall": 41.04
+  }
+ },
+ "sizes": {
+  "small": {
+   "tasks": 2,
+   "baseline_cost": 0.1880754,
+   "routed_cost": 0.206959,
+   "saved": -0.10040441227295016,
+   "claude_reported_saved": -0.10242551197596539,
+   "baseline_pass": 7,
+   "baseline_runs": 10,
+   "routed_pass": 9,
+   "routed_runs": 10,
+   "baseline_wall": 67.74,
+   "routed_wall": 66.84
+  }
+ },
+ "total": {
+  "tasks": 2,
+  "baseline_cost": 0.1880754,
+  "routed_cost": 0.206959,
+  "saved": -0.10040441227295016,
+  "claude_reported_saved": -0.10242551197596539,
+  "baseline_pass": 7,
+  "baseline_runs": 10,
+  "routed_pass": 9,
+  "routed_runs": 10,
+  "baseline_wall": 67.74,
+  "routed_wall": 66.84
+ },
+ "routed_spend": {
+  "claude-sonnet-5-5": 1.0347952
+ },
+ "invalid": [],
+ "regressions": []
+}

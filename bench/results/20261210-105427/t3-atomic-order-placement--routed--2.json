@@ -1,0 +1,51 @@
+{
+ "task": "t3-atomic-order-placement",
+ "tier": "T3",
+ "size": "small",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 2,
+ "started": "2026-12-10T11:11:28",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "4d0411fb-e2db-44fa-9904-9c5a5a40b109",
+ "claude_reported_cost": 0.0801501,
+ "is_error": false,
+ "num_turns": 6,
+ "wall_s": 15.5,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.003s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t3-atomic-order-placement-routed-ybp3nk75-project/4d0411fb-e2db-44fa-9904-9c5a5a40b109.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 4,
+    "cost": 0.061950599999999995,
+    "input": 8,
+    "output": 1849,
+    "cache_write": 12133,
+    "cache_read": 131121
+   }
+  },
+  "cost": 0.061951,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

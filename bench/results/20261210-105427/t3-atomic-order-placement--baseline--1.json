@@ -1,0 +1,46 @@
+{
+ "task": "t3-atomic-order-placement",
+ "tier": "T3",
+ "size": "small",
+ "arm": "baseline",
+ "model": "sonnet",
+ "n": 1,
+ "started": "2026-12-10T11:12:41",
+ "exit": 0,
+ "session_id": "5f5db121-12ae-4f71-91ad-0f62c8293ae1",
+ "claude_reported_cost": 0.08084010000000001,
+ "is_error": false,
+ "num_turns": 7,
+ "wall_s": 17.2,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.003s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t3-atomic-order-placement-baseline-3gy1kpfy-project/5f5db121-12ae-4f71-91ad-0f62c8293ae1.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 5,
+    "cost": 0.06392010000000001,
+    "input": 10,
+    "output": 1919,
+    "cache_write": 11280,
+    "cache_read": 165101
+   }
+  },
+  "cost": 0.06392,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

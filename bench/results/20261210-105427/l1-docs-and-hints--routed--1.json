@@ -1,0 +1,78 @@
+{
+ "task": "l1-docs-and-hints",
+ "tier": "T1",
+ "size": "large",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 1,
+ "started": "2026-12-10T11:24:18",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "06b72386-b9b9-483c-ba6f-b2e5cb194625",
+ "claude_reported_cost": 0.138737085,
+ "is_error": false,
+ "num_turns": 6,
+ "wall_s": 115.5,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.044s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.007s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l1-docs-and-hints-routed-p8emlyeq-project/06b72386-b9b9-483c-ba6f-b2e5cb194625.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 7,
+    "cost": 0.09610659999999999,
+    "input": 16,
+    "output": 3485,
+    "cache_write": 14451,
+    "cache_read": 250971
+   },
+   "claude-haiku-5-5": {
+    "requests": 8,
+    "cost": 0.020953985,
+    "input": 16,
+    "output": 21813,
+    "cache_write": 57845,
+    "cache_read": 281526
+   }
+  },
+  "cost": 0.117061,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T1 \u00b7 restore docstrings and type hints",
+    "model": "haiku"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "a6b697b5264b82097",
+   "ts": 1796876666,
+   "host": "claude",
+   "tier": "T1",
+   "model": "claude-haiku-5-5",
+   "status": "pending"
+  },
+  {
+   "ts": 1796876754,
+   "ref": "a6b697b5264b82097",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

@@ -1,0 +1,78 @@
+{
+ "task": "t1-rename-function",
+ "tier": "T1",
+ "size": "small",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 1,
+ "started": "2026-12-10T11:00:41",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "aaec6f1c-5b03-4e4b-b873-e438523175b5",
+ "claude_reported_cost": 0.07347056500000002,
+ "is_error": false,
+ "num_turns": 3,
+ "wall_s": 28.6,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.006s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t1-rename-function-routed-73glkocu-project/aaec6f1c-5b03-4e4b-b873-e438523175b5.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 4,
+    "cost": 0.0509151,
+    "input": 10,
+    "output": 989,
+    "cache_write": 11113,
+    "cache_read": 132226
+   },
+   "claude-haiku-5-5": {
+    "requests": 6,
+    "cost": 0.005885965,
+    "input": 12,
+    "output": 4399,
+    "cache_write": 15419,
+    "cache_read": 175789
+   }
+  },
+  "cost": 0.056801,
+  "has_block": true,
+  "subagent_files": 1,
+  "agent_calls": [
+   {
+    "description": "ModelScout: T1 \u00b7 rename format_money",
+    "model": "haiku"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "ae7aa4fd648cd127d",
+   "ts": 1796875246,
+   "host": "claude",
+   "tier": "T1",
+   "model": "claude-haiku-5-5",
+   "status": "pending"
+  },
+  {
+   "ts": 1796875264,
+   "ref": "ae7aa4fd648cd127d",
+   "status": "ok"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

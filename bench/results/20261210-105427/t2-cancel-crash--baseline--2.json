@@ -1,0 +1,46 @@
+{
+ "task": "t2-cancel-crash",
+ "tier": "T2",
+ "size": "small",
+ "arm": "baseline",
+ "model": "sonnet",
+ "n": 2,
+ "started": "2026-12-10T11:27:13",
+ "exit": 0,
+ "session_id": "77f82e6f-8fed-481d-9b11-9a3a876754d9",
+ "claude_reported_cost": 0.0593681,
+ "is_error": false,
+ "num_turns": 5,
+ "wall_s": 10.3,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-cancel-crash-baseline-taq-6awd-project/77f82e6f-8fed-481d-9b11-9a3a876754d9.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 4,
+    "cost": 0.0452021,
+    "input": 8,
+    "output": 889,
+    "cache_write": 9444,
+    "cache_read": 126861
+   }
+  },
+  "cost": 0.045202,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

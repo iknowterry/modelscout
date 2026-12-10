@@ -1,0 +1,51 @@
+{
+ "task": "t3-dedupe-price-parsing",
+ "tier": "T3",
+ "size": "small",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 1,
+ "started": "2026-12-10T10:58:58",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "5b10b74f-d7e6-4daf-81b0-ae5f5ac99248",
+ "claude_reported_cost": 0.1125626,
+ "is_error": false,
+ "num_turns": 8,
+ "wall_s": 21.8,
+ "passed": false,
+ "checks": {
+  "hidden": {
+   "ok": false,
+   "tail": " 'price', 'write_products', 'units', 'order', 'status', 'reader', 'total_cents', 'product', 'cleaned', 'replace', 'products', 'Decimal', 'quantity', 'csv', 'writeheader', 'service', 'list', 'Inventory', 'dollars', 'fileobj', 'exists', 'price_cents', 'FIELDS', 'to_integral_value', 'value', 'orders', 'path', 'fieldnames', 'int', 'ValueError', 'read_products', 'ValidationError', 'sku', 'is_finite', 'append', 'id', 'rem', 'format_price'} : csvio.py does not call parse_cents\n\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nFAILED (failures=2, errors=2)\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t3-dedupe-price-parsing-routed-km4dqpdl-project/5b10b74f-d7e6-4daf-81b0-ae5f5ac99248.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 7,
+    "cost": 0.0902051,
+    "input": 14,
+    "output": 2761,
+    "cache_write": 14905,
+    "cache_read": 253046
+   }
+  },
+  "cost": 0.090205,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "repeat": 5,
+ "arms": [
+  "baseline",
+  "routed"
+ ],
+ "tasks": [
+  "t2-csv-category",
+  "t3-dedupe-price-parsing"
+ ],
+ "seed": null,
+ "started": "2026-12-10T12:02:45",
+ "plugin_version": "0.3.12",
+ "claude_version": "2.1.319 (Claude Code)",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ }
+}

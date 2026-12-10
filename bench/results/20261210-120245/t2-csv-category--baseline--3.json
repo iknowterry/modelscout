@@ -1,0 +1,46 @@
+{
+ "task": "t2-csv-category",
+ "tier": "T2",
+ "size": "small",
+ "arm": "baseline",
+ "model": "sonnet",
+ "n": 3,
+ "started": "2026-12-10T12:13:32",
+ "exit": 0,
+ "session_id": "43f3440a-6644-4da9-8f09-7d1cb6d4c34f",
+ "claude_reported_cost": 0.09822689999999999,
+ "is_error": false,
+ "num_turns": 12,
+ "wall_s": 27.1,
+ "passed": false,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK\n"
+  },
+  "visible": {
+   "ok": false,
+   "tail": "-\nTraceback (most recent call last):\n  File \"/private/var/folders/z4/84hxjz0n51q1qk83gqchthph0000gp/T/modelscout-bench-t2-csv-category-baseline-h8guevxx/project/tests/test_csvio.py\", line 41, in test_write_then_read_round_trip\n    self.assertEqual(buf.getvalue().splitlines()[0], \"sku,name,price,quantity\")\nAssertionError: 'sku,name,price,quantity,category' != 'sku,name,price,quantity'\n- sku,name,price,quantity,category\n?                        ---------\n+ sku,name,price,quantity\n\n\n----------------------------------------------------------------------\nRan 47 tests in 0.009s\n\nFAILED (failures=1)\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-csv-category-baseline-h8guevxx-project/43f3440a-6644-4da9-8f09-7d1cb6d4c34f.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 7,
+    "cost": 0.07927740000000001,
+    "input": 14,
+    "output": 2328,
+    "cache_write": 12633,
+    "cache_read": 243869
+   }
+  },
+  "cost": 0.079277,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

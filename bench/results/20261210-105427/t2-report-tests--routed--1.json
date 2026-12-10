@@ -1,0 +1,51 @@
+{
+ "task": "t2-report-tests",
+ "tier": "T2",
+ "size": "small",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 1,
+ "started": "2026-12-10T11:53:24",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "3b0de710-a4ee-4d41-be82-447fbdfde3a7",
+ "claude_reported_cost": 0.1884478,
+ "is_error": false,
+ "num_turns": 12,
+ "wall_s": 51.3,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.363s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "........................................................................................\n----------------------------------------------------------------------\nRan 88 tests in 0.006s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-report-tests-routed-b61m4v6g-project/3b0de710-a4ee-4d41-be82-447fbdfde3a7.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 5,
+    "cost": 0.1545898,
+    "input": 9,
+    "output": 7985,
+    "cache_write": 22572,
+    "cache_read": 182918
+   }
+  },
+  "cost": 0.15459,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

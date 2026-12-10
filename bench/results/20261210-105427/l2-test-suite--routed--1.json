@@ -1,0 +1,51 @@
+{
+ "task": "l2-test-suite",
+ "tier": "T2",
+ "size": "large",
+ "arm": "routed",
+ "model": "sonnet",
+ "n": 1,
+ "started": "2026-12-10T11:01:10",
+ "plugin": {
+  "plugin_sha256": "9008c92e5bea5ab2",
+  "git_head": "3296a88",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "c231f14c-ef12-41aa-8e53-1736178e8e7a",
+ "claude_reported_cost": 0.5288609000000001,
+ "is_error": false,
+ "num_turns": 13,
+ "wall_s": 157.8,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 1.212s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "......................................................................................................................................................................\n----------------------------------------------------------------------\nRan 166 tests in 0.007s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l2-test-suite-routed-rrpc8owy-project/c231f14c-ef12-41aa-8e53-1736178e8e7a.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 9,
+    "cost": 0.46000189999999996,
+    "input": 17,
+    "output": 29413,
+    "cache_write": 45906,
+    "cache_read": 510729
+   }
+  },
+  "cost": 0.460002,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

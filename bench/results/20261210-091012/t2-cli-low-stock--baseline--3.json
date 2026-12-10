@@ -1,0 +1,46 @@
+{
+ "task": "t2-cli-low-stock",
+ "tier": "T2",
+ "size": "small",
+ "arm": "baseline",
+ "model": "opus",
+ "n": 3,
+ "started": "2026-12-10T09:50:49",
+ "exit": 0,
+ "session_id": "122def06-e543-416e-9162-588570f03431",
+ "claude_reported_cost": 0.2298852,
+ "is_error": false,
+ "num_turns": 10,
+ "wall_s": 27.7,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.005s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "................................................\n----------------------------------------------------------------------\nRan 48 tests in 0.009s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-cli-low-stock-baseline-spyrpxmg-project/122def06-e543-416e-9162-588570f03431.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 6,
+    "cost": 0.18286020000000003,
+    "input": 11,
+    "output": 3119,
+    "cache_write": 15675,
+    "cache_read": 210306
+   }
+  },
+  "cost": 0.18286,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

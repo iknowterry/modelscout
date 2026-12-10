@@ -1,0 +1,46 @@
+{
+ "task": "t2-inventory-search",
+ "tier": "T2",
+ "size": "small",
+ "arm": "baseline",
+ "model": "sonnet",
+ "n": 3,
+ "started": "2026-12-10T11:38:08",
+ "exit": 0,
+ "session_id": "4d7f1624-8154-48e7-8fdd-0fc306c4361a",
+ "claude_reported_cost": 0.0666781,
+ "is_error": false,
+ "num_turns": 6,
+ "wall_s": 12.5,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.000s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": ".....................................................\n----------------------------------------------------------------------\nRan 53 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-inventory-search-baseline-es3fkiar-project/4d7f1624-8154-48e7-8fdd-0fc306c4361a.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-sonnet-5-5": {
+    "requests": 3,
+    "cost": 0.0504526,
+    "input": 6,
+    "output": 1404,
+    "cache_write": 10817,
+    "cache_read": 93581
+   }
+  },
+  "cost": 0.050453,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

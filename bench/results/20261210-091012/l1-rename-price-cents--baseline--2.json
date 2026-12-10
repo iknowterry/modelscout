@@ -1,0 +1,46 @@
+{
+ "task": "l1-rename-price-cents",
+ "tier": "T1",
+ "size": "large",
+ "arm": "baseline",
+ "model": "opus",
+ "n": 2,
+ "started": "2026-12-10T10:22:42",
+ "exit": 0,
+ "session_id": "e6f5d78f-7b2e-40d7-ab06-45145fb2ce51",
+ "claude_reported_cost": 0.38684919999999995,
+ "is_error": false,
+ "num_turns": 24,
+ "wall_s": 63.4,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.005s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "..................................................\n----------------------------------------------------------------------\nRan 50 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-l1-rename-price-cents-baseline-tjgf9i6p-project/e6f5d78f-7b2e-40d7-ab06-45145fb2ce51.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 10,
+    "cost": 0.32277819999999996,
+    "input": 18,
+    "output": 6922,
+    "cache_write": 21357,
+    "cache_read": 387406
+   }
+  },
+  "cost": 0.322778,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}
