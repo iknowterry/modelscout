@@ -53,7 +53,8 @@ class Base(unittest.TestCase):
             self.add(tier, model, "weak", age_days)
 
     def block(self, host="claude", host_model=None):
-        return pc.build_block("refactor the parser", None, pc.prefs.effective(), host, host_model)
+        # a T1 prompt: these tests read the full block (T2/T3 hints may get the short one)
+        return pc.build_block("rename the parser", None, pc.prefs.effective(), host, host_model)
 
     def catalog_block(self, models, host, host_model=None, prov="openai"):
         with mock.patch.object(pc.catalog, "load", return_value={prov: {"models": models}}), \

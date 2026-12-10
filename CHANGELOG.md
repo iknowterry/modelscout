@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Prompts hinted T2/T3 in Claude Code get a short block (~1,300 characters instead of ~3,700) when no T2/T3 handoff can pay for the main model, which on Claude is always. In round 4 the extra prompt tokens on such tasks cost 3–4% more than no ModelScout; the work stays on the main model either way. The short block keeps the full T1 handoff procedure, for mechanical jobs the keyword hint misses, and the up-tier route. T1 and T4 hints, ask/stay defaults, learned bumps and other hosts keep the full block
+
 ## [0.3.12] - 2026-12-10
 
 Benchmark (Opus main, 16 tasks × 3 runs, round 4): 8% cheaper overall with ModelScout, T1 jobs 30% cheaper, 48/48 passing in both arms.

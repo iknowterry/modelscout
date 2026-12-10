@@ -703,6 +703,48 @@ def handoff_line(picks, current):
     return ("Handoff rule (measured): " + "; ".join(parts) + ".") if parts else ""
 
 
+def short_block_ok(tier_hint, actions, picks, main):
+    """True when the short block is enough: a Claude T2/T3 hint, auto-routing for every tier,
+    and no T2/T3 handoff that could pay for the main model (or for any possible main model
+    when it is unknown). The full block costs ~1k prompt tokens on every request of the
+    session; on such prompts the work almost always stays on the main model."""
+    if tier_hint not in ("T2", "T3") or any(a != "switch" for a in actions.values()):
+        return False
+    for m in ([main] if main else ["sonnet", "opus", "fable"]):
+        r = _ratios(picks, m)
+        if "T2" not in r or "T3" not in r or r["T2"] <= CHEAP_ENOUGH or r["T3"] <= CHEAP_ENOUGH:
+            return False
+    return True
+
+
+def build_short_block(tier_hint, basis, current, picks, main, eff):
+    """Claude-only compact block for prompts hinted T2/T3 (see short_block_ok). It keeps the
+    full delegate procedure for a T1 job the keyword hint missed, and the up-tier route."""
+    t1 = picks["T1"]
+    mains = [main] if main else ["sonnet", "opus", "fable"]
+    r1 = {m: _ratios(picks, m).get("T1") for m in mains}
+    if all(r is not None and r <= CHEAP_ENOUGH for r in r1.values()):
+        cost = (f"~{r1[main]:.0%} of your price" if main else
+                ", ".join(f"~{r:.0%} of {m.title()}" for m, r in r1.items()))
+        t1_line = (f"- T1 mechanical (renames, docstrings, type hints, formatting, a config value) past\n"
+                   f"  1–2 tool calls (read + edit + test is already past it): hand it to {t1} ({cost}).")
+    else:
+        t1_line = "- T1 mechanical: do it here too (no subagent is cheap enough to pay)."
+    fits = ("show one quote line: > `🔭 ModelScout` **<Tier> <tier name>** · `<Model>` fits — doing it here"
+            if eff["receipts"] == "always" else "show nothing")
+    return f"""<modelscout host="claude" mode="{eff['mode']}" tier-hint="{tier_hint}" hint-basis="{basis}" current-model="{current}" block="short">
+ModelScout is ACTIVE. Only for a NEW substantial task (skip follow-ups and quick questions).
+- T2 standard / T3 hard: if your own model (system prompt) is Sonnet or above for T2, Opus or above
+  for T3, do it here and {fits}. A cheaper subagent costs more than it saves here.
+{t1_line}
+- Your model below the tier (Haiku on T2+, Sonnet on T3): hand it to {picks['T2']} (T2) / {picks['T3']} (T3).
+Handing off = card first (> `🔭 ModelScout` **<Tier> <tier name>** · <task> / > Best fit: `<Model>` — <why> · <cost vs you> / > → ⚡ <next>),
+then the Agent tool with model="<model>", description "ModelScout: <Tier> · <task>", and a self-contained
+brief (goal, files, constraints, what done looks like). Verify its result; if weak, redo it, say so, and
+run: python3 "{SCRIPTS / 'outcomes.py'}" weak
+</modelscout>"""
+
+
 def build_block(prompt, transcript_path, eff, host, host_model=None):
     tier_hint, basis = guess_tier(prompt)
     model_id = safe_id(host_model)
@@ -712,6 +754,12 @@ def build_block(prompt, transcript_path, eff, host, host_model=None):
     current = (f"{model_id} ({fam}, T{cls}-class)" if fam else model_id if model_id
                else "unknown — use the model id from your own system prompt")
     actions = {t: prefs.action_for(t, eff) for t in prefs.TIERS}
+    if host == "claude":
+        sp, notes = learned_bumps({"T1": "haiku", "T2": "sonnet", "T3": "opus", "T4": TIER_MODEL["T4"]},
+                                  keep=lambda m: model_class(m)[0] is not None)
+        smain = model_id or (TIER_MODEL.get(f"T{cls}") if cls else None)
+        if not notes and short_block_ok(tier_hint, actions, sp, smain):  # learned bumps need the full block
+            return build_short_block(tier_hint, basis, current, sp, smain, eff)
     action_line = " ".join(f"{t}={a}" for t, a in actions.items())
     used = sorted(set(actions.values()), key=["switch", "ask", "stay"].index)
     table = RULES_CLAUDE if host == "claude" else RULES_OTHER
