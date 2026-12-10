@@ -1,0 +1,51 @@
+{
+ "task": "t2-csv-category",
+ "tier": "T2",
+ "size": "small",
+ "arm": "routed",
+ "model": "opus",
+ "n": 3,
+ "started": "2026-12-10T01:26:03",
+ "plugin": {
+  "plugin_sha256": "0dfaffb449b49b56",
+  "git_head": "4917243",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "28ce2f31-848a-49d2-9f70-54a9725e5289",
+ "claude_reported_cost": 0.3077452,
+ "is_error": false,
+ "num_turns": 14,
+ "wall_s": 41.4,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "....................................................\n----------------------------------------------------------------------\nRan 52 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-csv-category-routed-0qv-mahc-project/28ce2f31-848a-49d2-9f70-54a9725e5289.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 7,
+    "cost": 0.24729220000000002,
+    "input": 13,
+    "output": 4717,
+    "cache_write": 20151,
+    "cache_read": 260726
+   }
+  },
+  "cost": 0.247292,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

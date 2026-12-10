@@ -1,0 +1,46 @@
+{
+ "task": "t2-tax-config",
+ "tier": "T2",
+ "size": "small",
+ "arm": "baseline",
+ "model": "opus",
+ "n": 1,
+ "started": "2026-12-10T00:25:17",
+ "exit": 0,
+ "session_id": "5a0ac7e6-e353-45f4-8413-0ccb5498f32a",
+ "claude_reported_cost": 0.2734128,
+ "is_error": false,
+ "num_turns": 15,
+ "wall_s": 41.3,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "....................................................\n----------------------------------------------------------------------\nRan 52 tests in 0.007s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-tax-config-baseline-gvam11-4-project/5a0ac7e6-e353-45f4-8413-0ccb5498f32a.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 8,
+    "cost": 0.2276988,
+    "input": 15,
+    "output": 4798,
+    "cache_write": 15238,
+    "cache_read": 277444
+   }
+  },
+  "cost": 0.227699,
+  "has_block": false,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

@@ -1,0 +1,51 @@
+{
+ "task": "t2-cancel-crash",
+ "tier": "T2",
+ "size": "small",
+ "arm": "routed",
+ "model": "opus",
+ "n": 3,
+ "started": "2026-12-10T01:00:12",
+ "plugin": {
+  "plugin_sha256": "0dfaffb449b49b56",
+  "git_head": "4917243",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "7627bc5d-d389-4760-b268-9b1f2b0760e4",
+ "claude_reported_cost": 0.16342399999999999,
+ "is_error": false,
+ "num_turns": 6,
+ "wall_s": 16.4,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.005s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t2-cancel-crash-routed--n9zlvcp-project/7627bc5d-d389-4760-b268-9b1f2b0760e4.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 5,
+    "cost": 0.124817,
+    "input": 10,
+    "output": 1303,
+    "cache_write": 12869,
+    "cache_read": 171860
+   }
+  },
+  "cost": 0.124817,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

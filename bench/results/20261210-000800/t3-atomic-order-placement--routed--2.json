@@ -1,0 +1,51 @@
+{
+ "task": "t3-atomic-order-placement",
+ "tier": "T3",
+ "size": "small",
+ "arm": "routed",
+ "model": "opus",
+ "n": 2,
+ "started": "2026-12-10T00:38:30",
+ "plugin": {
+  "plugin_sha256": "0dfaffb449b49b56",
+  "git_head": "4917243",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "6bae73aa-5c05-4109-add8-0f15a278c520",
+ "claude_reported_cost": 0.3634854,
+ "is_error": false,
+ "num_turns": 14,
+ "wall_s": 58.3,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.003s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "....................................................\n----------------------------------------------------------------------\nRan 52 tests in 0.010s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t3-atomic-order-placement-routed-poxis-r8-project/6bae73aa-5c05-4109-add8-0f15a278c520.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 8,
+    "cost": 0.3006534,
+    "input": 15,
+    "output": 6717,
+    "cache_write": 20944,
+    "cache_read": 307667
+   }
+  },
+  "cost": 0.300653,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}

@@ -1,0 +1,51 @@
+{
+ "task": "t3-atomic-order-placement",
+ "tier": "T3",
+ "size": "small",
+ "arm": "routed",
+ "model": "opus",
+ "n": 1,
+ "started": "2026-12-10T00:25:59",
+ "plugin": {
+  "plugin_sha256": "0dfaffb449b49b56",
+  "git_head": "4917243",
+  "git_dirty": false
+ },
+ "exit": 0,
+ "session_id": "0563fa12-1bf6-4e0a-a9bd-c142928c22cb",
+ "claude_reported_cost": 0.4918054,
+ "is_error": false,
+ "num_turns": 16,
+ "wall_s": 73.4,
+ "passed": true,
+ "checks": {
+  "hidden": {
+   "ok": true,
+   "tail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.003s\n\nOK\n"
+  },
+  "visible": {
+   "ok": true,
+   "tail": "....................................................\n----------------------------------------------------------------------\nRan 52 tests in 0.032s\n\nOK\n"
+  }
+ },
+ "transcript": "/Users/pruthisith/.claude/projects/-private-var-folders-z4-84hxjz0n51q1qk83gqchthph0000gp-T-modelscout-bench-t3-atomic-order-placement-routed-xsa5400r-project/0563fa12-1bf6-4e0a-a9bd-c142928c22cb.jsonl",
+ "usage": {
+  "per_model": {
+   "claude-opus-5-5": {
+    "requests": 12,
+    "cost": 0.40891540000000004,
+    "input": 23,
+    "output": 8098,
+    "cache_write": 27630,
+    "cache_read": 543567
+   }
+  },
+  "cost": 0.408915,
+  "has_block": true,
+  "subagent_files": 0,
+  "agent_calls": []
+ },
+ "outcomes": [],
+ "valid": true,
+ "problems": []
+}
