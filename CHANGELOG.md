@@ -1,8 +1,13 @@
 # Changelog
 
-## Unreleased
+## [0.3.12] - 2026-12-10
+
+Benchmark (Opus main, 16 tasks × 3 runs, round 4): 8% cheaper overall with ModelScout, T1 jobs 30% cheaper, 48/48 passing in both arms.
 
 ### Fixed
+- Long mechanical prompts (renames, docstrings, type hints) were hinted T2 because the T1 keywords only counted under 400 characters, so they were never handed off. Strong T1 words (rename, typo, reformat, docstrings, type hints, …) now count at any length; weak ones (format, sort, convert, csv, summarize, …) still only in short prompts. T1 runs handed off to Haiku in 12 of 15 benchmark runs, up from 6 of 18
+- The "1–2 tool-call job" exception is now defined (one edit or command without reading files first; read + edit + test is not one), so the main model stops keeping small multi-step jobs
+- The card example said "~1/5 of Opus"; it now uses the real ratio from the handoff rule (e.g. "~2% of Opus")
 - When the prompt hook can't tell the main model (headless `claude -p`, or a session's first prompt), the handoff rule used to fall back to a vague "about a tenth of your price" sentence, and the model misjudged Haiku's price and kept every job. The block now spells the rule out per possible main model (Sonnet, Opus, Fable) with real price ratios
 
 ### Changed
@@ -11,6 +16,7 @@
 
 ### Added
 - `bench/`: a reproducible benchmark. It runs 16 tasks (T1–T3, 12 small and 4 large) with ModelScout off and on, on the same main model in fresh project copies. Cost is measured net from the main session and subagent transcripts, and quality from hidden tests. A run counts only if its isolation checks pass. Results are kept as one JSON file per run
+- The benchmark fingerprints the plugin files at start and marks any run invalid if they change mid-run
 - `MODELSCOUT_STATE_DIR` moves ModelScout's settings and outcome log (used by the benchmark). `modelscout: savings` skips benchmark sessions
 
 ## [0.3.11] - 2026-11-13
