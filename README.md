@@ -25,6 +25,10 @@ to buy coffee. Whatever you pay with, the spread is not small:
 **ModelScout knows which models *you* actually have, picks the right one for
 every task, and proves what that saved, across every agent you use.**
 
+In [our benchmark](bench/results/20261210-000800/summary.md), on Opus: about
+30% cheaper on mechanical jobs and about 8% cheaper across a mixed set, with no
+drop in quality.
+
 It's an open [Agent Skills](https://agentskills.io) plugin. On every task, it
 answers the question you'd otherwise guess at:
 
